@@ -1319,7 +1319,7 @@
 
         <div class="mt-8 pt-4 border-t text-xs flex justify-between items-center" style="border-color: var(--border-subtle); color: var(--text-muted);">
           <span>来碗餐饮财务决策系统 · 真实做账版本</span>
-          <span>打印与核验日期: 2026-09-17</span>
+          <span>打印与核验日期: 2026-12-04</span>
         </div>
       </div>
 
@@ -3126,7 +3126,7 @@ function onMonthChange(val) {
       const mDays = POS_SALES_HISTORY[val]?.days_count || 0;
 
       if (val === 'ALL') {
-        titleElem.innerText = "2026年 1~9月 全年经营盘点";
+        titleElem.innerText = "2026年 1~12月 全年经营盘点";
         statusTag.innerText = `2026 全年 POS 真实汇总 (${allDays}天)`;
         statusTag.style.background = "rgba(16,185,129,0.15)";
         statusTag.style.color = "var(--accent-emerald)";
@@ -3336,7 +3336,7 @@ function onMonthChange(val) {
       trTotal.className = "border-t-2 border-emerald-500/40 bg-emerald-500/5 font-black text-current";
       trTotal.innerHTML = `
         <td class="py-3.5 px-3 font-extrabold flex items-center gap-1.5 text-emerald-600 dark:text-emerald-400">
-          <span>🌟 2026 全年累计 (1~10月)</span>
+          <span>🌟 2026 全年累计 (1~12月)</span>
           <span class="text-[10px] px-1.5 py-0.2 rounded font-bold bg-emerald-500/20">${allDays}天</span>
         </td>
         <td class="py-3.5 px-3 mono text-slate-300">RM ${allPosSales.toLocaleString('en-US', {minimumFractionDigits: 2})}</td>
@@ -3475,11 +3475,11 @@ function onMonthChange(val) {
       } else {
         list.forEach(item => {
           if (item.category.includes('租金')) sumRent += item.amount;
-          if (item.category.includes('电费')) sumTnb += item.amount;
-          if (item.category.includes('水费')) sumSaj += item.amount;
-          if (item.category.includes('煤气')) sumGas += item.amount;
-          if (item.category.includes('薪资')) sumWages += item.amount;
-          if (item.category.includes('零用')) sumPetty += item.amount;
+          else if (item.category.includes('电费') || (item.category.includes('水电') && (item.name.includes('电费') || item.name.includes('TNB')))) sumTnb += item.amount;
+          else if (item.category.includes('水费') || (item.category.includes('水电') && (item.name.includes('水费') || item.name.includes('SAJ') || item.name.includes('排污')))) sumSaj += item.amount;
+          else if (item.category.includes('煤气')) sumGas += item.amount;
+          else if (item.category.includes('薪资')) sumWages += item.amount;
+          else if (!item.category.includes('外卖平台佣金') && !(item.id && (item.id.includes('comm') || item.id.includes('grab_mktg') || item.id.includes('fp-mktg') || item.id.includes('fp-disc') || item.id.includes('shopee_ads')))) sumPetty += item.amount;
 
           const tr = document.createElement('tr');
           tr.className = "transition hover:bg-slate-50 dark:hover:bg-slate-800/40";
@@ -4451,6 +4451,38 @@ function renderSuppliersTable() {
       safePnlSet('pnl-total-opex', `RM ${totalOpex.toLocaleString('en-US', {minimumFractionDigits: 2})}`);
       safePnlSet('pnl-final-net-profit', `RM ${netProfit.toLocaleString('en-US', {minimumFractionDigits: 2})}`);
       safePnlSet('pnl-final-margin', `${netMargin}%`);
+
+      // 动态更新损益表核算周期副标题
+      if (activeMonth === 'ALL') {
+        safePnlSet('pnl-statement-subtitle', '核算周期: 2026年 1月 1日 至 2026年 12月 31日 (全年累计) | 币种: MYR (林吉特)');
+      } else {
+        const [yy, mm] = activeMonth.split('-').map(Number);
+        const lastDay = new Date(yy, mm, 0).getDate();
+        safePnlSet('pnl-statement-subtitle', `核算周期: ${yy}年 ${mm}月 1日 至 ${yy}年 ${mm}月 ${lastDay}日 | 币种: MYR (林吉特)`);
+      }
+
+      // 动态填入板块四：OPEX 分类明细 (#pnl-opex-breakdown)
+      const opexBreakdownEl = document.getElementById('pnl-opex-breakdown');
+      if (opexBreakdownEl) {
+        if (currentExp.length === 0) {
+          opexBreakdownEl.innerHTML = `<div class="py-2 text-xs text-slate-400">当月暂无已录入的门店运营杂支 (OPEX)</div>`;
+        } else {
+          const catMap = {};
+          currentExp.forEach(item => {
+            const cat = item.category || '其他运营杂支';
+            if (!catMap[cat]) catMap[cat] = { amount: 0, count: 0 };
+            catMap[cat].amount += (item.amount || 0);
+            catMap[cat].count += 1;
+          });
+          const sortedCats = Object.entries(catMap).sort((a, b) => b[1].amount - a[1].amount);
+          opexBreakdownEl.innerHTML = sortedCats.map(([cat, info], idx) => `
+            <div class="py-1.5 flex justify-between" style="color: var(--text-secondary);">
+              <span>${idx + 1}. ${cat} <span class="text-[11px] opacity-70">(${info.count} 笔)</span></span>
+              <span class="text-current font-semibold">RM ${info.amount.toLocaleString('en-US', {minimumFractionDigits: 2})}</span>
+            </div>
+          `).join('');
+        }
+      }
     }
 
     // -------------------------------------------------------------
@@ -4664,8 +4696,8 @@ function renderSuppliersTable() {
       const canvasTrend = document.getElementById('chart-monthly-trend');
       if (canvasTrend) {
         const ctxTrend = canvasTrend.getContext('2d');
-        const months = ['2026-01', '2026-02', '2026-03', '2026-04', '2026-05', '2026-06', '2026-07', '2026-08', '2026-09', '2026-10'];
-        const labels = ['1月', '2月', '3月', '4月', '5月', '6月', '7月', '8月', '9月', '10月 (进行中)'];
+        const months = ['2026-01', '2026-02', '2026-03', '2026-04', '2026-05', '2026-06', '2026-07', '2026-08', '2026-09', '2026-10', '2026-11', '2026-12'];
+        const labels = ['1月', '2月', '3月', '4月', '5月', '6月', '7月', '8月', '9月', '10月', '11月', '12月 (进行中)'];
         
         const posData = [];
         const delivData = [];
