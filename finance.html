@@ -250,8 +250,8 @@
           <div class="flex items-center gap-2 w-full md:w-auto">
             <span class="text-xs font-medium whitespace-nowrap" style="color: var(--text-secondary);">月份切换:</span>
             <select id="month-picker" onchange="onMonthChange(this.value)" class="text-xs border rounded-xl px-3 py-2 font-medium focus:outline-none focus:ring-1 focus:ring-emerald-500" style="background-color: var(--bg-card-subtle); border-color: var(--border-subtle); color: var(--text-primary);">
-              <option value="2026-12">2026年 12月 (当月实时 · POS直连)</option>
-            <option value="2026-11" selected>2026年 11月 (上月结单)</option>
+              <option value="2026-12" selected>2026年 12月 (当月实时 · POS直连)</option>
+              <option value="2026-11">2026年 11月 (上月结单)</option>
               <option value="2026-10">2026年 10月 (POS 31天真实全量流水)</option>
               <option value="2026-09">2026年 9月 (POS 30天真实全量流水)</option>
               <option value="2026-08">2026年 8月 (POS 31天真实流水)</option>
@@ -1087,8 +1087,8 @@
             <span style="color: var(--text-muted);">月份:</span>
             <select id="prod-month-select" onchange="onProductMonthChange(this.value)" class="text-xs border rounded-xl px-3 py-1.5 focus:outline-none focus:ring-1 focus:ring-amber-500" style="background-color: var(--bg-card-subtle); border-color: var(--border-subtle); color: var(--text-primary);">
               <option value="ALL">2026 全年累计</option>
-              <option value="2026-12">2026年 12月 (最新)</option>
-              <option value="2026-11" selected>2026年 11月</option>
+              <option value="2026-12" selected>2026年 12月 (最新)</option>
+              <option value="2026-11">2026年 11月</option>
               <option value="2026-10">2026年 10月</option>
               <option value="2026-09">2026年 9月</option>
               <option value="2026-08">2026年 8月 (旺季)</option>
@@ -1979,7 +1979,7 @@ function doPost(e) {
     let dayNotesMap = {};      // 每日营业备忘字典 { '2026-09-01': '早晚班交接正常' }
     let suppliersList = [];
     let deliveryList = [];
-    let activeMonth = "2026-11";
+    let activeMonth = "2026-12";
 
     // 图表引用
     let chartTrend = null;
@@ -2026,7 +2026,7 @@ function doPost(e) {
 
       // 页面加载完成后，自动在后台静默发起一次 POS 实时同步（获取最新当天与本月数据，无需用户点击）
       setTimeout(() => {
-        fetchLivePOSSales('2026-11', false);
+        fetchLivePOSSales(activeMonth, false);
       }, 500);
     });
 
@@ -2298,7 +2298,7 @@ function loadDataFromStorage() {
       }
 
       // 1. 杂支
-      const localExp = localStorage.getItem('laiwan_finance_expenses_v37');
+      const localExp = localStorage.getItem('laiwan_finance_expenses_v38');
       if (localExp) {
         try { expensesList = JSON.parse(localExp); } catch(e) {}
       }
@@ -2479,8 +2479,16 @@ function loadDataFromStorage() {
         ];
         
         ensureFixedMonthlyOpex('2026-11');
+        ensureFixedMonthlyOpex('2026-12');
         saveExpensesToStorage();
       }
+      // 无论是否命中本地缓存，均自动校验当月(2026-12及未来月份)固定租金与员工薪资OPEX是否已入账
+      ensureFixedMonthlyOpex('2026-11');
+      ensureFixedMonthlyOpex('2026-12');
+      try {
+        const nowYm = new Date().toISOString().slice(0, 7);
+        if (nowYm >= '2026-11') ensureFixedMonthlyOpex(nowYm);
+      } catch(e) {}
 
       // 2. 每日营业备忘
       const localNotes = localStorage.getItem('laiwan_finance_day_notes_v2');
@@ -2990,6 +2998,7 @@ function loadDataFromStorage() {
         localStorage.removeItem('laiwan_finance_expenses_v35');
         localStorage.removeItem('laiwan_finance_expenses_v36');
         localStorage.removeItem('laiwan_finance_expenses_v37');
+        localStorage.removeItem('laiwan_finance_expenses_v38');
         localStorage.removeItem('laiwan_finance_delivery_v27');
         localStorage.removeItem('laiwan_finance_delivery_v28');
         localStorage.removeItem('laiwan_finance_delivery_v29');
@@ -3003,7 +3012,7 @@ function loadDataFromStorage() {
     }
 
 function saveExpensesToStorage() {
-      localStorage.setItem('laiwan_finance_expenses_v37', JSON.stringify(expensesList));
+      localStorage.setItem('laiwan_finance_expenses_v38', JSON.stringify(expensesList));
     }
     function saveDayNotesToStorage() {
       localStorage.setItem('laiwan_finance_day_notes_v2', JSON.stringify(dayNotesMap));
@@ -3103,6 +3112,9 @@ function saveExpensesToStorage() {
             notes: '固定月薪 RM 2,400'
           });
         }
+        if (!hasRent || !hasSalHead) {
+          saveExpensesToStorage();
+        }
       }
 
 function onMonthChange(val) {
@@ -3169,8 +3181,13 @@ function onMonthChange(val) {
 
       const aov = periodBills > 0 ? (periodSales / periodBills).toFixed(2) : "0.00";
 
-      // 真实运营杂支 (严格按所选月份过滤，绝不凭空假设)
-      const currentExpenses = expensesList.filter(e => activeMonth === 'ALL' || e.date.startsWith(activeMonth));
+      // 真实门市运营杂支 OPEX (排除已在“外卖实收”中扣减的平台佣金/广告/券，避免与外卖净额双重扣款)
+      const currentExpenses = expensesList.filter(e => {
+        if (activeMonth !== 'ALL' && !e.date.startsWith(activeMonth)) return false;
+        if (e.category && e.category.includes('外卖平台佣金')) return false;
+        if (e.id && (e.id.includes('comm') || e.id.includes('grab_mktg') || e.id.includes('fp-mktg') || e.id.includes('fp-disc') || e.id.includes('shopee_ads') || e.id.includes('shopee_mktg'))) return false;
+        return true;
+      });
       const opexAmount = currentExpenses.reduce((acc, it) => acc + it.amount, 0);
 
       // 真实供应商进货 (严格按所选月份过滤，绝不凭空假设)
@@ -3208,13 +3225,14 @@ function onMonthChange(val) {
       const tbody = document.getElementById('tbody-monthly-summary');
       tbody.innerHTML = '';
 
-      const monthsList = Object.keys(POS_SALES_HISTORY).sort().reverse();
+      const monthsSet = new Set(Object.keys(POS_SALES_HISTORY));
+      monthsSet.add('2026-12');
+      const monthsList = Array.from(monthsSet).sort().reverse();
 
       monthsList.forEach(mKey => {
-        const mData = POS_SALES_HISTORY[mKey];
-        if (!mData) return;
+        const mData = POS_SALES_HISTORY[mKey] || { month: mKey, total_sales: 0, total_bills: 0, aov: 0, total_service_charge: 0, days_count: 0 };
 
-        const isCurrent = mKey === '2026-11' || mKey === activeMonth;
+        const isCurrent = mKey === '2026-12' || mKey === activeMonth;
         const posSales = mData.total_sales || 0;
         const posBills = mData.total_bills || 0;
 
