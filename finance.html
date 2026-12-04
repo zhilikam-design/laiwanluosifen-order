@@ -2298,7 +2298,7 @@ function loadDataFromStorage() {
       }
 
       // 1. 杂支
-      const localExp = localStorage.getItem('laiwan_finance_expenses_v36');
+      const localExp = localStorage.getItem('laiwan_finance_expenses_v37');
       if (localExp) {
         try { expensesList = JSON.parse(localExp); } catch(e) {}
       }
@@ -2331,21 +2331,23 @@ function loadDataFromStorage() {
           { id: 'exp_water_202608', date: '2026-08-20', category: '门市水电与排污', name: 'Ranhill SAJ 8月份水费 (主表+副表)', amount: 301.56, payment: 'RHB Online', ref: 'J26081', handled: '老板', notes: 'Account ...689(RM239.31) + ...698(RM62.25)' },
           { id: 'exp_water_202609', date: '2026-09-20', category: '门市水电与排污', name: 'Ranhill SAJ 9月份水费 (主表+副表)', amount: 295.11, payment: 'RHB Online', ref: 'J26092', handled: '老板', notes: 'Account ...689(RM228.71) + ...698(RM66.40)' },
           { id: 'exp_indah_water_202609', date: '2026-09-18', category: '门市水电与排污', name: 'Indah Water 9月份排污费', amount: 29.65, payment: '待缴/转账', ref: 'BZ286401', handled: '店长', notes: 'No. Akaun: 10189193577 (当期RM29.65, 累计未付RM198.30)' },
-          { id: 'exp_shopee_comm_202601', date: '2026-01-31', category: '外卖平台佣金抽成', name: '1月份 ShopeeFood 平台 30% 佣金扣款', amount: 688.35, payment: '平台账单扣除', ref: 'MYSPFPF202601-INV', handled: 'Shopee', notes: 'ShopeeFood 85单平台佣金扣款 (RM688.35 + SST税RM55.06)' },
-          { id: 'exp_shopee_comm_202602', date: '2026-02-28', category: '外卖平台佣金抽成', name: '2月份 ShopeeFood 平台 30% 佣金扣款', amount: 486.57, payment: '平台账单扣除', ref: 'MYSPFPF202602-INV', handled: 'Shopee', notes: 'ShopeeFood 62单平台佣金扣款 (RM486.57 + SST税RM38.93)' },
-          { id: 'exp_shopee_comm_202603', date: '2026-03-31', category: '外卖平台佣金抽成', name: '3月份 ShopeeFood 平台 30% 佣金扣款', amount: 902.97, payment: '平台账单扣除', ref: 'MYSPFPF202603-INV', handled: 'Shopee', notes: 'ShopeeFood 118单平台佣金扣款 (RM902.97 + SST税RM72.25)' },
-          { id: 'exp_shopee_comm_202604', date: '2026-04-30', category: '外卖平台佣金抽成', name: '4月份 ShopeeFood 平台 30% 佣金扣款', amount: 328.47, payment: '平台账单扣除', ref: 'MYSPFPF202604-INV', handled: 'Shopee', notes: 'ShopeeFood 45单平台佣金扣款 (RM328.47 + SST税RM26.27)' },
-          { id: 'exp_shopee_comm_202605', date: '2026-05-31', category: '外卖平台佣金抽成', name: '5月份 ShopeeFood 平台 30% 佣金扣款', amount: 354.66, payment: '平台账单扣除', ref: 'MYSPFPF202605-INV', handled: 'Shopee', notes: 'ShopeeFood 48单平台佣金扣款 (RM354.66 + SST税RM28.38)' },
-          { id: 'exp_shopee_comm_202606', date: '2026-06-30', category: '外卖平台佣金抽成', name: '6月份 ShopeeFood 平台 30% 佣金扣款', amount: 1109.85, payment: '平台账单扣除', ref: 'MYSPFPF202606-INV', handled: 'Shopee', notes: 'ShopeeFood 165单平台佣金扣款 (月高峰 RM1,109.85)' },
-          { id: 'exp_shopee_ads_202606', date: '2026-06-30', category: '营销推广与广告费', name: '6月份 ShopeeFood 广告与活动方案费', amount: 507.78, payment: '平台账单扣除', ref: 'MYSPFPF202606-ADS', handled: 'Shopee', notes: 'ShopeeFood 营销广告费RM387.30 + 方案费与税RM120.48' },
-          { id: 'exp_shopee_comm_202607', date: '2026-07-31', category: '外卖平台佣金抽成', name: '7月份 ShopeeFood 平台 30% 佣金扣款', amount: 933.78, payment: '平台账单扣除', ref: 'MYSPFPF202607-INV', handled: 'Shopee', notes: 'ShopeeFood 142单平台佣金扣款 (RM933.78)' },
-          { id: 'exp_shopee_ads_202607', date: '2026-07-31', category: '营销推广与广告费', name: '7月份 ShopeeFood 广告与活动方案费', amount: 661.67, payment: '平台账单扣除', ref: 'MYSPFPF202607-ADS', handled: 'Shopee', notes: 'ShopeeFood 营销广告费RM538.74 + 方案费与税RM122.93' },
-          { id: 'exp_shopee_comm_202608', date: '2026-08-31', category: '外卖平台佣金抽成', name: '8月份 ShopeeFood 平台 30% 佣金扣款', amount: 841.62, payment: '平台账单扣除', ref: 'MYSPFPF202608-INV', handled: 'Shopee', notes: 'ShopeeFood 120单平台佣金扣款 (RM841.62)' },
-          { id: 'exp_shopee_ads_202608', date: '2026-08-31', category: '营销推广与广告费', name: '8月份 ShopeeFood 广告与活动方案费', amount: 411.98, payment: '平台账单扣除', ref: 'MYSPFPF202608-ADS', handled: 'Shopee', notes: 'ShopeeFood 营销广告费RM319.03 + 方案费与税RM92.95' },
-          { id: 'exp_shopee_comm_202609', date: '2026-09-30', category: '外卖平台佣金抽成', name: '9月份 ShopeeFood 平台 30% 佣金扣款', amount: 696.27, payment: '平台账单扣除', ref: 'MYSPFPF202609-INV', handled: 'Shopee', notes: 'ShopeeFood 92单平台佣金扣款 (RM696.27)' },
-          { id: 'exp_shopee_ads_202609', date: '2026-09-30', category: '营销推广与广告费', name: '9月份 ShopeeFood 广告与活动方案费', amount: 556.65, payment: '平台账单扣除', ref: 'MYSPFPF202609-ADS', handled: 'Shopee', notes: 'ShopeeFood 营销广告费RM463.50 + 方案费与税RM93.15' },
-          { id: 'exp_shopee_comm_202610', date: '2026-10-25', category: '外卖平台佣金抽成', name: '10月份 ShopeeFood 平台 30% 佣金扣款', amount: 637.08, payment: '平台账单扣除', ref: 'MYSPFPF202610-INV', handled: 'Shopee', notes: 'ShopeeFood 84单平台佣金扣款 (至25日 RM637.08)' },
-          { id: 'exp_shopee_ads_202610', date: '2026-10-25', category: '营销推广与广告费', name: '10月份 ShopeeFood 广告与活动方案费', amount: 445.84, payment: '平台账单扣除', ref: 'MYSPFPF202610-ADS', handled: 'Shopee', notes: 'ShopeeFood 营销广告费RM365.44 + 方案费与税RM80.40' },
+          { id: 'exp_shopee_comm_202601', date: '2026-01-31', category: '外卖平台佣金抽成', name: '1月份 ShopeeFood 平台 30% 佣金扣款', amount: 688.35, payment: '平台账单扣除', ref: 'SPF-SET-202601', handled: 'Shopee', notes: 'ShopeeFood 官方Settlement 77单 30%平台佣金 (RM688.35 + SST税RM55.06)' },
+          { id: 'exp_shopee_comm_202602', date: '2026-02-28', category: '外卖平台佣金抽成', name: '2月份 ShopeeFood 平台 30% 佣金扣款', amount: 486.57, payment: '平台账单扣除', ref: 'SPF-SET-202602', handled: 'Shopee', notes: 'ShopeeFood 官方Settlement 61单 30%平台佣金 (RM486.57 + SST税RM38.93)' },
+          { id: 'exp_shopee_comm_202603', date: '2026-03-31', category: '外卖平台佣金抽成', name: '3月份 ShopeeFood 平台 30% 佣金扣款', amount: 902.97, payment: '平台账单扣除', ref: 'SPF-SET-202603', handled: 'Shopee', notes: 'ShopeeFood 官方Settlement 101单 30%平台佣金 (RM902.97 + SST税RM72.25)' },
+          { id: 'exp_shopee_comm_202604', date: '2026-04-30', category: '外卖平台佣金抽成', name: '4月份 ShopeeFood 平台 30% 佣金扣款', amount: 667.23, payment: '平台账单扣除', ref: 'SPF-SET-202604', handled: 'Shopee', notes: 'ShopeeFood 官方Settlement 整月77单 30%平台佣金 (RM667.23 + SST税RM53.37)' },
+          { id: 'exp_shopee_comm_202605', date: '2026-05-31', category: '外卖平台佣金抽成', name: '5月份 ShopeeFood 平台 30% 佣金扣款', amount: 675.42, payment: '平台账单扣除', ref: 'SPF-SET-202605', handled: 'Shopee', notes: 'ShopeeFood 官方Settlement 整月68单 30%平台佣金 (RM675.42 + SST税RM54.02)' },
+          { id: 'exp_shopee_comm_202606', date: '2026-06-30', category: '外卖平台佣金抽成', name: '6月份 ShopeeFood 平台 30% 佣金扣款', amount: 1109.85, payment: '平台账单扣除', ref: 'SPF-SET-202606', handled: 'Shopee', notes: 'ShopeeFood 官方Settlement 140单 30%平台佣金 (RM1,109.85 + SST税RM88.72)' },
+          { id: 'exp_shopee_ads_202606', date: '2026-06-30', category: '营销推广与广告费', name: '6月份 ShopeeFood 广告、餐券与4%方案费扣款', amount: 626.61, payment: '平台账单扣除', ref: 'SPF-SET-202606-ADS', handled: 'Shopee', notes: 'ShopeeFood 6月餐券补贴RM479.00 + 4%方案费及税RM132.77 + 6/30广告RM14.84 (从平台流水扣除)' },
+          { id: 'exp_shopee_comm_202607', date: '2026-07-31', category: '外卖平台佣金抽成', name: '7月份 ShopeeFood 平台 30% 佣金扣款', amount: 933.78, payment: '平台账单扣除', ref: 'SPF-SET-202607', handled: 'Shopee', notes: 'ShopeeFood 官方Settlement 126单 30%平台佣金 (RM933.78 + SST税RM74.53)' },
+          { id: 'exp_shopee_ads_202607', date: '2026-07-31', category: '营销推广与广告费', name: '7月份 ShopeeFood 广告、餐券与4%方案费扣款', amount: 1062.30, payment: '平台账单扣除', ref: 'SPF-SET-202607-ADS', handled: 'Shopee', notes: 'ShopeeFood 7月餐券补贴RM490.00 + 4%方案费及税RM131.76 + 每日广告扣款RM440.54 (从平台流水扣除)' },
+          { id: 'exp_shopee_comm_202608', date: '2026-08-31', category: '外卖平台佣金抽成', name: '8月份 ShopeeFood 平台 30% 佣金扣款', amount: 841.62, payment: '平台账单扣除', ref: 'SPF-SET-202608', handled: 'Shopee', notes: 'ShopeeFood 官方Settlement 109单 30%平台佣金 (RM841.62 + SST税RM67.21)' },
+          { id: 'exp_shopee_ads_202608', date: '2026-08-31', category: '营销推广与广告费', name: '8月份 ShopeeFood 广告、餐券与4%方案费扣款', amount: 633.24, payment: '平台账单扣除', ref: 'SPF-SET-202608-ADS', handled: 'Shopee', notes: 'ShopeeFood 8月餐券补贴RM279.00 + 4%方案费及税RM120.63 + 每日广告扣款RM233.61 (从平台流水扣除)' },
+          { id: 'exp_shopee_comm_202609', date: '2026-09-30', category: '外卖平台佣金抽成', name: '9月份 ShopeeFood 平台 30% 佣金扣款', amount: 696.27, payment: '平台账单扣除', ref: 'SPF-SET-202609', handled: 'Shopee', notes: 'ShopeeFood 官方Settlement 82单 30%平台佣金 (RM696.27 + SST税RM55.70)' },
+          { id: 'exp_shopee_ads_202609', date: '2026-09-30', category: '营销推广与广告费', name: '9月份 ShopeeFood 广告、餐券与4%方案费扣款', amount: 496.62, payment: '平台账单扣除', ref: 'SPF-SET-202609-ADS', handled: 'Shopee', notes: 'ShopeeFood 9月4%方案费及税RM100.47 + 每日广告隐性扣款RM396.15 (从平台流水扣除)' },
+          { id: 'exp_shopee_comm_202610', date: '2026-10-31', category: '外卖平台佣金抽成', name: '10月份 ShopeeFood 平台 30% 佣金扣款', amount: 762.45, payment: '平台账单扣除', ref: 'SPF-SET-202610', handled: 'Shopee', notes: 'ShopeeFood 官方Settlement 91单 30%平台佣金 (RM762.45 + SST税RM61.03)' },
+          { id: 'exp_shopee_ads_202610', date: '2026-10-31', category: '营销推广与广告费', name: '10月份 ShopeeFood 广告、餐券与4%方案费扣款', amount: 737.88, payment: '平台账单扣除', ref: 'SPF-SET-202610-ADS', handled: 'Shopee', notes: 'ShopeeFood 10月4%方案费及税RM109.19 + 每日广告隐性扣款RM628.69 (从平台流水扣除)' },
+          { id: 'exp_shopee_comm_202611', date: '2026-11-30', category: '外卖平台佣金抽成', name: '11月份 ShopeeFood 平台 30% 佣金扣款', amount: 739.71, payment: '平台账单扣除', ref: 'SPF-SET-202611', handled: 'Shopee', notes: 'ShopeeFood 官方Settlement 92单 30%平台佣金 (RM739.71 + SST税RM59.17)' },
+          { id: 'exp_shopee_ads_202611', date: '2026-11-30', category: '营销推广与广告费', name: '11月份 ShopeeFood 广告、餐券与4%方案费扣款', amount: 582.83, payment: '平台账单扣除', ref: 'SPF-SET-202611-ADS', handled: 'Shopee', notes: 'ShopeeFood 11月4%方案费及税RM106.80 + 每日广告隐性扣款RM476.03 (从平台流水扣除)' },
           { id: 'exp_grab_comm_202601', date: '2026-01-31', category: '外卖平台佣金抽成', name: '1月份 GrabFood 平台 30% 佣金扣款', amount: 5841.25, payment: '平台账单扣除', ref: 'GF-COMM-202601', handled: 'Grab', notes: 'GrabFood 560 单平台佣金结算 (RM5,841.25)' },
           { id: 'exp_grab_mktg_202601', date: '2026-01-31', category: '杂项维修与维护', name: '1月份 GrabFood 商家自付折扣与营销扣款', amount: 2046.51, payment: '平台账单扣除', ref: 'GF-MKTG-202601', handled: 'Grab', notes: 'GrabFood 商家自付折扣RM1528.55 + 营销成功费RM491.37 + HotDeals广告RM26.59' },
           { id: 'exp_rent_2026-01', date: '2026-01-01', category: '店铺租金', name: '2026年01月门市租金', amount: 7000.0, payment: 'Maybank', ref: 'RENT-2026-01', handled: '老板', notes: '1月份门市租金 (5月前旧租金 RM7,000)' },
@@ -2503,25 +2505,25 @@ function loadDataFromStorage() {
       }
 
       // 5. 外卖平台月结对账单 (支持记录每个月平台总额、抽佣、广告费与净到账)
-      const localDelivery = localStorage.getItem('laiwan_finance_delivery_v28');
+      const localDelivery = localStorage.getItem('laiwan_finance_delivery_v29');
       if (localDelivery) {
         try { deliveryList = JSON.parse(localDelivery); } catch(e) {}
       }
       if (!deliveryList || deliveryList.length === 0) {
         deliveryList = [
-                    {
+          {
             id: 'del_shopee_202601',
             month: '2026-01',
             platform: 'ShopeeFood',
             gross: 2294.50,
             commission: 688.35,
             adsPromo: 55.06,
-            adjustments: 0.00,
-            net: 1551.09,
-            orders: 85,
-            rate: '32.4%',
-            ref: 'MYSPFPF202601-INV',
-            notes: 'ShopeeFood 1月官方LHDN电子发票核销 (全月双半月结 | 账面RM2,294.50 | 抽佣30% RM688.35 | SST税RM55.06 | 净打款RM1,551.09)'
+            adjustments: -14.67,
+            net: 1536.42,
+            orders: 77,
+            rate: '33.0%',
+            ref: 'SPF-SET-202601',
+            notes: 'ShopeeFood 1月官方Settlement全量核销 (77单 | 流水RM2,294.50 | 佣金30% RM688.35 | SST RM55.06 | 1/06餐品品质争议扣款-RM14.67 | 实收RM1,536.42)'
           },
           {
             id: 'del_shopee_202602',
@@ -2532,10 +2534,10 @@ function loadDataFromStorage() {
             adsPromo: 38.93,
             adjustments: 0.00,
             net: 1096.40,
-            orders: 62,
+            orders: 61,
             rate: '32.4%',
-            ref: 'MYSPFPF202602-INV',
-            notes: 'ShopeeFood 2月官方LHDN电子发票核销 (全月双半月结 | 账面RM1,621.90 | 抽佣30% RM486.57 | SST税RM38.93 | 净打款RM1,096.40)'
+            ref: 'SPF-SET-202602',
+            notes: 'ShopeeFood 2月官方Settlement全量核销 (61单 | 流水RM1,621.90 | 佣金30% RM486.57 | SST RM38.93 | 零广告零活动 | 实收RM1,096.40)'
           },
           {
             id: 'del_shopee_202603',
@@ -2544,40 +2546,40 @@ function loadDataFromStorage() {
             gross: 3009.90,
             commission: 902.97,
             adsPromo: 72.25,
-            adjustments: 0.00,
-            net: 2034.68,
-            orders: 118,
-            rate: '32.4%',
-            ref: 'MYSPFPF202603-INV',
-            notes: 'ShopeeFood 3月官方LHDN电子发票核销 (全月双半月结 | 账面RM3,009.90 | 抽佣30% RM902.97 | SST税RM72.25 | 净打款RM2,034.68)'
+            adjustments: -21.29,
+            net: 2013.39,
+            orders: 101,
+            rate: '33.1%',
+            ref: 'SPF-SET-202603',
+            notes: 'ShopeeFood 3月官方Settlement全量核销 (101单 | 流水RM3,009.90 | 佣金30% RM902.97 | SST RM72.25 | 3/01错漏餐扣款-RM21.29 | 实收RM2,013.39)'
           },
           {
             id: 'del_shopee_202604',
             month: '2026-04',
             platform: 'ShopeeFood',
-            gross: 1094.90,
-            commission: 328.47,
-            adsPromo: 26.27,
+            gross: 2224.10,
+            commission: 667.23,
+            adsPromo: 53.37,
             adjustments: 0.00,
-            net: 740.16,
-            orders: 45,
+            net: 1503.50,
+            orders: 77,
             rate: '32.4%',
-            ref: 'MYSPFPF202604-INV',
-            notes: 'ShopeeFood 4月官方发票核销 (前半月账单RM1,094.90 | 抽佣RM328.47 | SST RM26.27 | 净打款RM740.16)'
+            ref: 'SPF-SET-202604',
+            notes: 'ShopeeFood 4月官方Settlement全量核销 (补全整月77单 | 流水RM2,224.10 | 佣金30% RM667.23 | SST RM53.37 | 实收RM1,503.50)'
           },
           {
             id: 'del_shopee_202605',
             month: '2026-05',
             platform: 'ShopeeFood',
-            gross: 1182.20,
-            commission: 354.66,
-            adsPromo: 28.38,
+            gross: 2251.40,
+            commission: 675.42,
+            adsPromo: 54.02,
             adjustments: 0.00,
-            net: 799.16,
-            orders: 48,
+            net: 1521.96,
+            orders: 68,
             rate: '32.4%',
-            ref: 'MYSPFPF202605-INV',
-            notes: 'ShopeeFood 5月官方发票核销 (前半月账单RM1,182.20 | 抽佣RM354.66 | SST RM28.38 | 净打款RM799.16)'
+            ref: 'SPF-SET-202605',
+            notes: 'ShopeeFood 5月官方Settlement全量核销 (补全整月68单 | 流水RM2,251.40 | 佣金30% RM675.42 | SST RM54.02 | 客单价RM33.11 | 实收RM1,521.96)'
           },
           {
             id: 'del_shopee_202606',
@@ -2585,13 +2587,13 @@ function loadDataFromStorage() {
             platform: 'ShopeeFood',
             gross: 4178.50,
             commission: 1109.85,
-            adsPromo: 507.78,
+            adsPromo: 715.33,
             adjustments: 0.00,
-            net: 2560.87,
-            orders: 165,
-            rate: '38.7%',
-            ref: 'MYSPFPF202606-INV',
-            notes: 'ShopeeFood 6月官方LHDN电子发票核销 (全月高峰期 | 账面RM4,178.50 | 抽佣RM1,109.85 | 营销推广与税RM507.78 | 净打款RM2,560.87)'
+            net: 2353.32,
+            orders: 140,
+            rate: '43.7%',
+            ref: 'SPF-SET-202606',
+            notes: 'ShopeeFood 6月官方Settlement核销 (140单全年高峰 | 流水RM4,178.50 | 佣金RM1,109.85+税RM88.72 | 餐券RM479 | 4%方案费+税RM132.77 | 6/30广告RM14.84 | 实收RM2,353.32；注：Sheet1仅从6/30起含广告)'
           },
           {
             id: 'del_shopee_202607',
@@ -2599,27 +2601,27 @@ function loadDataFromStorage() {
             platform: 'ShopeeFood',
             gross: 3602.60,
             commission: 933.78,
-            adsPromo: 661.67,
+            adsPromo: 1136.83,
             adjustments: 0.00,
-            net: 2007.15,
-            orders: 142,
-            rate: '44.3%',
-            ref: 'MYSPFPF202607-INV',
-            notes: 'ShopeeFood 7月官方LHDN电子发票核销 (全月双半月结 | 账面RM3,602.60 | 抽佣RM933.78 | 营销推广与税RM661.67 | 净打款RM2,007.15)'
+            net: 1531.99,
+            orders: 126,
+            rate: '57.5%',
+            ref: 'SPF-SET-202607',
+            notes: 'ShopeeFood 7月官方Settlement全量核销 (126单 | 7/23-8/8停单17天 | 餐券RM490 + 4%方案费RM131.76 + 每日广告RM440.54 | 实收RM1,531.99 | 到手率42.5%)'
           },
           {
             id: 'del_shopee_202608',
             month: '2026-08',
             platform: 'ShopeeFood',
-            gross: 3097.69,
+            gross: 3084.40,
             commission: 841.62,
-            adsPromo: 411.98,
-            adjustments: 0.00,
-            net: 1844.09,
-            orders: 120,
-            rate: '40.5%',
-            ref: 'MYSPFPF202608-INV',
-            notes: 'ShopeeFood 8月官方LHDN电子发票核销 (全月双半月结 | 账面RM3,097.69 | 抽佣RM841.62 | 营销广告与税RM411.98 | 净打款RM1,844.09)'
+            adsPromo: 700.45,
+            adjustments: 13.29,
+            net: 1555.62,
+            orders: 109,
+            rate: '49.6%',
+            ref: 'SPF-SET-202608',
+            notes: 'ShopeeFood 8月官方Settlement全量核销 (109单 | 8/15改银行直打 | 餐券RM279 + 4%方案RM120.63 + 广告RM233.61 | 8/09骑手未取餐赔付+RM13.29 | 实收RM1,555.62)'
           },
           {
             id: 'del_shopee_202609',
@@ -2627,27 +2629,41 @@ function loadDataFromStorage() {
             platform: 'ShopeeFood',
             gross: 2320.90,
             commission: 696.27,
-            adsPromo: 556.65,
+            adsPromo: 552.32,
             adjustments: 0.00,
-            net: 1067.98,
-            orders: 92,
-            rate: '54.0%',
-            ref: 'MYSPFPF202609-INV',
-            notes: 'ShopeeFood 9月官方LHDN电子发票核销 (全月双半月结 | 账面RM2,320.90 | 抽佣RM696.27 | 营销广告与方案费RM556.65 | 净打款RM1,067.98)'
+            net: 1072.31,
+            orders: 82,
+            rate: '53.8%',
+            ref: 'SPF-SET-202609',
+            notes: 'ShopeeFood 9月官方Settlement全量核销 (82单 | 停餐券但仍扣4%方案费RM100.47 + 每日广告RM396.15 | 实收RM1,072.31 | 到手率46.2%)'
           },
           {
             id: 'del_shopee_202610',
             month: '2026-10',
             platform: 'ShopeeFood',
-            gross: 2123.60,
-            commission: 637.08,
-            adsPromo: 445.84,
+            gross: 2541.50,
+            commission: 762.45,
+            adsPromo: 798.91,
             adjustments: 0.00,
-            net: 1040.68,
-            orders: 84,
-            rate: '51.0%',
-            ref: 'MYSPFPF202610-INV',
-            notes: 'ShopeeFood 10月官方发票+每日结算单核销 (1-25日实收 | 账面RM2,123.60 | 抽佣RM637.08 | 营销推广与税RM445.84 | 净到账RM1,040.68)'
+            net: 980.14,
+            orders: 91,
+            rate: '61.4%',
+            ref: 'SPF-SET-202610',
+            notes: 'ShopeeFood 10月官方Settlement全量核销 (91单已去重2笔 | 4%方案费RM109.19 + 广告暴涨至RM628.69(25天撞顶) | 实收RM980.14 | 到手率仅38.6%警报!)'
+          },
+          {
+            id: 'del_shopee_202611',
+            month: '2026-11',
+            platform: 'ShopeeFood',
+            gross: 2465.70,
+            commission: 739.71,
+            adsPromo: 642.00,
+            adjustments: 0.00,
+            net: 1083.99,
+            orders: 92,
+            rate: '56.0%',
+            ref: 'SPF-SET-202611',
+            notes: 'ShopeeFood 11月官方Settlement全量核销 (92单含12/01 T+1结算 | 4%方案费RM106.80 + 每日广告RM476.03 | 实收RM1,083.99 | 到手率44.0%)'
           },
 {
             id: 'del_grab_202601',
@@ -2973,8 +2989,10 @@ function loadDataFromStorage() {
         localStorage.removeItem('laiwan_finance_expenses_v34');
         localStorage.removeItem('laiwan_finance_expenses_v35');
         localStorage.removeItem('laiwan_finance_expenses_v36');
+        localStorage.removeItem('laiwan_finance_expenses_v37');
         localStorage.removeItem('laiwan_finance_delivery_v27');
         localStorage.removeItem('laiwan_finance_delivery_v28');
+        localStorage.removeItem('laiwan_finance_delivery_v29');
         localStorage.removeItem('laiwan_finance_suppliers_v6');
         expensesList = [];
         deliveryList = [];
@@ -2985,7 +3003,7 @@ function loadDataFromStorage() {
     }
 
 function saveExpensesToStorage() {
-      localStorage.setItem('laiwan_finance_expenses_v36', JSON.stringify(expensesList));
+      localStorage.setItem('laiwan_finance_expenses_v37', JSON.stringify(expensesList));
     }
     function saveDayNotesToStorage() {
       localStorage.setItem('laiwan_finance_day_notes_v2', JSON.stringify(dayNotesMap));
@@ -2997,7 +3015,7 @@ function saveExpensesToStorage() {
       localStorage.setItem('laiwan_finance_custom_rev_v2', JSON.stringify(customRevenueList));
     }
     function saveDeliveryToStorage() {
-      localStorage.setItem('laiwan_finance_delivery_v28', JSON.stringify(deliveryList));
+      localStorage.setItem('laiwan_finance_delivery_v29', JSON.stringify(deliveryList));
     }
 
     // 全局重渲染
@@ -3219,7 +3237,7 @@ function onMonthChange(val) {
         const mStoreOpex = expensesList.filter(e => {
           if (!e.date.startsWith(mKey)) return false;
           if (e.category && e.category.includes('外卖平台佣金')) return false;
-          if (e.id && (e.id.includes('comm') || e.id.includes('grab_mktg') || e.id.includes('fp-mktg') || e.id.includes('fp-disc'))) return false;
+          if (e.id && (e.id.includes('comm') || e.id.includes('grab_mktg') || e.id.includes('fp-mktg') || e.id.includes('fp-disc') || e.id.includes('shopee_ads') || e.id.includes('shopee_mktg'))) return false;
           return true;
         }).reduce((a, b) => a + b.amount, 0);
 
@@ -3289,7 +3307,7 @@ function onMonthChange(val) {
 
       const allStoreOpex = expensesList.filter(e => {
         if (e.category && e.category.includes('外卖平台佣金')) return false;
-        if (e.id && (e.id.includes('comm') || e.id.includes('grab_mktg') || e.id.includes('fp-mktg') || e.id.includes('fp-disc'))) return false;
+        if (e.id && (e.id.includes('comm') || e.id.includes('grab_mktg') || e.id.includes('fp-mktg') || e.id.includes('fp-disc') || e.id.includes('shopee_ads') || e.id.includes('shopee_mktg'))) return false;
         return true;
       }).reduce((a, b) => a + b.amount, 0);
 
@@ -4257,7 +4275,7 @@ function renderSuppliersTable() {
 5. 三大外卖平台效益：
    - GrabFood：总流水 RM 120,864.92，净打款 RM 74,937.63 (到手率 62.0%)
    - Foodpanda：总流水 RM 88,850.10，自付折扣券吃掉35.1%，净打款 RM 40,098.27 (到手率仅 45.1%)
-   - ShopeeFood：总流水 RM 24,526.69，净打款 RM 14,742.26 (到手率 60.1%)
+   - ShopeeFood (1-11月官方Settlement)：总流水 RM 29,595.40 (1,024单)，净打款 RM 16,249.04 (总到手率 54.9%，其中9-11月因每日广告与4%方案费跌至 42.8%)
 6. 菜品销售额排行 (前 5 名王牌单品)：
    - TOP 1: S3 炸蛋螺蛳粉 (累计卖出 3,358 份，销售额 RM 54,775.71，绝对头牌王)
    - TOP 2: S1 原味螺蛳粉 (累计卖出 2,924 份，销售额 RM 39,018.74)
@@ -4391,7 +4409,7 @@ function renderSuppliersTable() {
       const currentExp = expensesList.filter(e => {
         if (activeMonth !== 'ALL' && !e.date.startsWith(activeMonth)) return false;
         if (e.category && e.category.includes('外卖平台佣金')) return false;
-        if (e.id && (e.id.includes('comm') || e.id.includes('grab_mktg') || e.id.includes('fp-mktg') || e.id.includes('fp-disc'))) return false;
+        if (e.id && (e.id.includes('comm') || e.id.includes('grab_mktg') || e.id.includes('fp-mktg') || e.id.includes('fp-disc') || e.id.includes('shopee_ads') || e.id.includes('shopee_mktg'))) return false;
         return true;
       });
       const totalOpex = currentExp.reduce((a, b) => a + b.amount, 0);
@@ -4646,7 +4664,7 @@ function renderSuppliersTable() {
           const storeOpex = expensesList.filter(e => {
             if (!e.date.startsWith(m)) return false;
             if (e.category && e.category.includes('外卖平台佣金')) return false;
-            if (e.id && (e.id.includes('comm') || e.id.includes('grab_mktg') || e.id.includes('fp-mktg') || e.id.includes('fp-disc'))) return false;
+            if (e.id && (e.id.includes('comm') || e.id.includes('grab_mktg') || e.id.includes('fp-mktg') || e.id.includes('fp-disc') || e.id.includes('shopee_ads') || e.id.includes('shopee_mktg'))) return false;
             return true;
           }).reduce((a, b) => a + b.amount, 0);
           const totalCost = +(cogs + storeOpex).toFixed(2);
@@ -5021,7 +5039,7 @@ function renderSuppliersTable() {
       const currentExp = expensesList.filter(e => {
         if (activeMonth !== 'ALL' && !e.date.startsWith(activeMonth)) return false;
         if (e.category && e.category.includes('外卖平台佣金')) return false;
-        if (e.id && (e.id.includes('comm') || e.id.includes('grab_mktg') || e.id.includes('fp-mktg') || e.id.includes('fp-disc'))) return false;
+        if (e.id && (e.id.includes('comm') || e.id.includes('grab_mktg') || e.id.includes('fp-mktg') || e.id.includes('fp-disc') || e.id.includes('shopee_ads') || e.id.includes('shopee_mktg'))) return false;
         return true;
       });
       const totalOpex = currentExp.reduce((a, b) => a + b.amount, 0);
