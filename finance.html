@@ -1254,27 +1254,12 @@
               <span>二、营业直接成本 (Cost of Goods Sold - COGS)</span>
               <span>金额 (RM)</span>
             </div>
-            <div class="divide-y pt-2" style="border-color: var(--border-subtle);">
-              <div class="py-1.5 flex justify-between" style="color: var(--text-secondary);">
-                <span>1. 生鲜肉类与筒骨采购 (南洋生鲜批发)</span>
-                <span class="text-current font-semibold" id="pnl-cogs-meat">RM 4,250.00</span>
-              </div>
-              <div class="py-1.5 flex justify-between" style="color: var(--text-secondary);">
-                <span>2. 柳州干米粉与酸笋专用配料 (柳韵海运)</span>
-                <span class="text-current font-semibold" id="pnl-cogs-dry">RM 4,450.00</span>
-              </div>
-              <div class="py-1.5 flex justify-between" style="color: var(--text-secondary);">
-                <span>3. 巴刹生鲜时蔬与配菜</span>
-                <span class="text-current font-semibold" id="pnl-cogs-veg">RM 1,200.00</span>
-              </div>
-              <div class="py-1.5 flex justify-between" style="color: var(--text-secondary);">
-                <span>4. 外卖专用打包碗与包装耗材</span>
-                <span class="text-current font-semibold" id="pnl-cogs-pack">RM 1,300.00</span>
-              </div>
-              <div class="py-2.5 flex justify-between font-bold text-sm px-3 rounded-xl mt-1" style="background-color: var(--bg-card-subtle); color: var(--accent-amber);">
-                <span>营业直接成本总计 (Total COGS)</span>
-                <span id="pnl-total-cogs">RM 0.00</span>
-              </div>
+            <div class="divide-y pt-2" style="border-color: var(--border-subtle);" id="pnl-cogs-breakdown">
+              <!-- JS 动态填入当月食材与原料采购明细 -->
+            </div>
+            <div class="py-2.5 flex justify-between font-bold text-sm px-3 rounded-xl mt-2" style="background-color: var(--bg-card-subtle); color: var(--accent-amber);">
+              <span>营业直接成本总计 (Total COGS)</span>
+              <span id="pnl-total-cogs">RM 0.00</span>
             </div>
           </div>
 
@@ -2076,6 +2061,17 @@ function doPost(e) {
         
     // 汇丰贸易 2026年 1-9月 54 张真实全量采购发票
     const DEFAULT_SUPPLIERS = [
+      {"id": "sup_pdd_20261015", "date": "2026-10-15", "supplier": "拼多多 PDD (店主垫付)", "category": "饮品原料采购", "invNo": "261015-180126581400074", "amount": 29.96, "status": "已结清", "receiptNo": "TNG eWallet (待报销)", "items": "新饮品首批原料：桂花酸梅膏500g + 柠檬红茶膏500g (实付¥48.70，TnG扣款RM29.96)"},
+      {"id": "sup_pdd_20261110", "date": "2026-11-10", "supplier": "拼多多 PDD (店主垫付)", "category": "饮品原料采购", "invNo": "261110-671434719550074", "amount": 27.74, "status": "已结清", "receiptNo": "TNG eWallet (待报销)", "items": "畅风坡桂花酸梅汤速溶酸梅粉 1500g (买3送2共15袋 | 实付¥45.14，TnG扣款RM27.74)"},
+      {"id": "sup_pdd_20261117_1", "date": "2026-11-17", "supplier": "拼多多 PDD (店主垫付)", "category": "饮品原料采购", "invNo": "261117-617338704190074", "amount": 14.3, "status": "已结清", "receiptNo": "TNG eWallet (待报销)", "items": "畅风坡桂花酸梅汤速溶酸梅粉 (第1单·发5袋 | 实付¥23.06，TnG扣款RM14.30)"},
+      {"id": "sup_pdd_20261117_2", "date": "2026-11-17", "supplier": "拼多多 PDD (店主垫付)", "category": "饮品原料采购", "invNo": "261117-617338704190075", "amount": 14.3, "status": "已结清", "receiptNo": "TNG eWallet (待报销)", "items": "畅风坡桂花酸梅汤速溶酸梅粉 (第2单·发5袋 | 实付¥23.06，TnG扣款RM14.30)"},
+      {"id": "sup_pdd_20261117_3", "date": "2026-11-17", "supplier": "拼多多 PDD (店主垫付)", "category": "饮品原料采购", "invNo": "261117-617338704190076", "amount": 14.3, "status": "已结清", "receiptNo": "TNG eWallet (待报销)", "items": "畅风坡桂花酸梅汤速溶酸梅粉 (第3单·发5袋 | 实付¥23.06，TnG扣款RM14.30)"},
+      {"id": "sup_pdd_20261119_1", "date": "2026-11-19", "supplier": "拼多多 PDD (店主垫付)", "category": "饮品原料采购", "invNo": "261119-482019561840074", "amount": 6.72, "status": "已结清", "receiptNo": "TNG eWallet (待报销)", "items": "冻干柠檬片特级无籽薄切片 100g (2罐 | 实付¥10.95，TnG扣款RM6.72)"},
+      {"id": "sup_pdd_20261119_2", "date": "2026-11-19", "supplier": "拼多多 PDD (店主垫付)", "category": "饮品原料采购", "invNo": "261119-370367578430074", "amount": 44.61, "status": "已结清", "receiptNo": "TNG eWallet (待报销)", "items": "畅风坡桂花酸梅汤速溶酸梅粉批发装 (发25袋 | 实付¥71.53，TnG扣款RM44.61)"},
+      {"id": "sup_pdd_20261119_3", "date": "2026-11-19", "supplier": "拼多多 PDD (店主垫付)", "category": "饮品原料采购", "invNo": "261119-159048261490074", "amount": 43.91, "status": "已结清", "receiptNo": "TNG eWallet (待报销)", "items": "燕锦窝浓缩柠檬红茶浓缩膏 1.3kg/瓶 (5瓶共6.5kg | 实付¥70.40，TnG扣款RM43.91)"},
+      {"id": "sup_pdd_20261130", "date": "2026-11-30", "supplier": "拼多多 PDD (店主垫付)", "category": "饮品原料采购", "invNo": "261130-456759775550074", "amount": 110.3, "status": "已结清", "receiptNo": "TNG eWallet (待报销)", "items": "燕锦窝商用柠檬红茶浓缩汁 25kg大桶 (50斤餐饮专用浓浆 | 实付¥176.67，TnG扣款RM110.30)"},
+      {"id": "sup_pdd_20261201", "date": "2026-12-01", "supplier": "拼多多 PDD (店主垫付)", "category": "食材与辅料采购", "invNo": "261201-656156987710074", "amount": 8.12, "status": "已结清", "receiptNo": "TNG eWallet (待报销)", "items": "赫之仔A级咸味芝麻拌饭海苔碎 500g*1罐 (实付¥12.95含运费¥8+SST¥0.45，TnG扣款RM8.12)"},
+      {"id": "sup_99sm_20261203", "date": "2026-12-03", "supplier": "99 Speedmart (店主垫付)", "category": "食材与辅料采购", "invNo": "256221522/102/T0484", "amount": 10.9, "status": "已结清", "receiptNo": "VISA 刷卡 (待报销)", "items": "Kimball Mayonis D Lite 美乃滋沙拉酱 1瓶 (单号614923，Mount Austin 2)"},
       {"id":"sup_zc_20260121","date":"2026-01-21","supplier":"众城配送中心","category":"螺蛳粉核心调料与干粉","invNo":"XS-20260121-008","amount":6820,"status":"已结清","receiptNo":"对公转账/微信","items":"华农螺蛳粉1.2(15包), 螺蛳膏(4箱), 螺蛳酱(2箱), 鲜味宝(2箱), 酸豆角(10箱), 豆腐乳(10箱), 柳州酸笋丝(10箱), 农家酸笋丝(5件)"},
       {"id":"sup_zc_20260415","date":"2026-04-16","supplier":"众城配送中心","category":"螺蛳粉核心调料与干粉","invNo":"XS-20260415-005","amount":9482,"status":"已结清","receiptNo":"对公转账/微信","items":"华农螺蛳粉1.2(25包), 螺蛳料(4箱), 螺蛳精(4箱), 鲜味宝(3箱), 柳州酸笋丝(20箱), 农家酸笋丝(10件), 豆腐乳(15箱), 小米粉(1包)"},
       {"id":"sup_zc_20260625","date":"2026-06-25","supplier":"众城配送中心","category":"螺蛳粉核心调料与干粉","invNo":"XS-20260625-002","amount":8550,"status":"已结清","receiptNo":"对公转账/微信","items":"小米粉(10包), 华农螺蛳粉1.2(10包), 螺蛳料(4箱), 螺蛳精(4箱), 鲜味宝(4箱), 柳州酸笋丝(20箱), 农家酸笋丝(10件), 酸豆角(10箱), 豆腐乳(15箱)"},
@@ -2298,7 +2294,7 @@ function loadDataFromStorage() {
       }
 
       // 1. 杂支
-      const localExp = localStorage.getItem('laiwan_finance_expenses_v38');
+      const localExp = localStorage.getItem('laiwan_finance_expenses_v39');
       if (localExp) {
         try { expensesList = JSON.parse(localExp); } catch(e) {}
       }
@@ -2461,21 +2457,10 @@ function loadDataFromStorage() {
           { id: "exp_pdd_20261112", date: "2026-11-12", category: "\u6253\u5305\u4e0e\u5916\u5356\u8017\u6750", name: "\u3010\u62fc\u591a\u591a\u3011\u6c49\u5370\u4e09\u9632\u70ed\u654f\u6253\u5370\u7eb8 40*30*280\u5f20\uff083\u5377\uff09", amount: 6.74, payment: "TNG eWallet (\u5e97\u4e3b\u57ab\u4ed8\u5f85\u62a5\u9500)", ref: "261112-259160351720074", handled: "\u5e97\u4e3b\u57ab\u4ed8", notes: "\u7528\u4e8e\u524d\u53f0\u6253\u5355\u4e0e\u51fa\u9910\u6807\u7b7e\u7eb8\u8865\u8d27 (\u5b9e\u4ed8\u00a510.98\uff0cTnG\u6263\u6b3eRM6.74)" },
           { id: "exp_pdd_20261108", date: "2026-11-08", category: "\u6742\u9879\u7ef4\u4fee\u4e0e\u7ef4\u62a4", name: "\u3010\u62fc\u591a\u591a\u3011\u98df\u54c1\u7ea7PC\u5e26\u523b\u5ea6\u5927\u5bb9\u91cf\u91cf\u676f 2000ml\uff082\u4e2a\uff09", amount: 12.05, payment: "TNG eWallet (\u5e97\u4e3b\u57ab\u4ed8\u5f85\u62a5\u9500)", ref: "261108-524518766910074", handled: "\u5e97\u4e3b\u57ab\u4ed8", notes: "\u5427\u53f0\u996e\u54c1\u8c03\u914d\u4e0e\u540e\u53a8\u8c03\u9171\u91cf\u676f (\u5b9e\u4ed8\u00a519.58\uff0cTnG\u6263\u6b3eRM12.05)" },
           { id: "exp_pdd_20261109", date: "2026-11-09", category: "\u6742\u9879\u7ef4\u4fee\u4e0e\u7ef4\u62a4", name: "\u3010\u62fc\u591a\u591a\u3011\u98df\u54c1\u7ea7PE\u52a0\u539a\u4e09\u5b54\u6324\u9171\u74f6 1000ml\uff082\u4e2a\u767d\u8272\uff09", amount: 7.78, payment: "TNG eWallet (\u5e97\u4e3b\u57ab\u4ed8\u5f85\u62a5\u9500)", ref: "261109-247565814060074", handled: "\u5e97\u4e3b\u57ab\u4ed8", notes: "\u5427\u53f0\u6324\u7ea2\u8336\u818f/\u9178\u6885\u6d53\u7f29\u6c41\u4e13\u7528\u74f6 (\u5b9e\u4ed8\u00a512.65\uff0cTnG\u6263\u6b3eRM7.78)" },
-          { id: "exp_pdd_20261015", date: "2026-10-15", category: "\u65b0\u996e\u54c1\u539f\u6599\u91c7\u8d2d", name: "\u3010\u62fc\u591a\u591a\u3011\u65b0\u996e\u54c1\u9996\u6279\u539f\u6599\uff1a\u6842\u82b1\u9178\u6885\u818f500g + \u67e0\u6aac\u7ea2\u8336\u818f500g", amount: 29.96, payment: "TNG eWallet (\u5e97\u4e3b\u57ab\u4ed8\u5f85\u62a5\u9500)", ref: "261015-180126581400074", handled: "\u5e97\u4e3b\u57ab\u4ed8", notes: "\u95e8\u5e02\u65b0\u996e\u54c1\u8bd5\u8c03\u4e0e\u4e0a\u7ebf\u539f\u6599 (\u5b9e\u4ed8\u00a548.70\uff0cTnG\u6263\u6b3eRM29.96)" },
-          { id: "exp_pdd_20261110", date: "2026-11-10", category: "\u65b0\u996e\u54c1\u539f\u6599\u91c7\u8d2d", name: "\u3010\u62fc\u591a\u591a\u3011\u6842\u82b1\u9178\u6885\u6c64\u901f\u6eb6\u9178\u6885\u7c89 1500g\uff0815\u888b\uff09", amount: 27.74, payment: "TNG eWallet (\u5e97\u4e3b\u57ab\u4ed8\u5f85\u62a5\u9500)", ref: "261110-671434719550074", handled: "\u5e97\u4e3b\u57ab\u4ed8", notes: "\u7545\u98ce\u5761\u4e703\u90012\u4fc3\u9500\u88c5\u517115\u888b (\u5b9e\u4ed8\u00a545.14\uff0cTnG\u6263\u6b3eRM27.74)" },
-          { id: "exp_pdd_20261117_1", date: "2026-11-17", category: "\u65b0\u996e\u54c1\u539f\u6599\u91c7\u8d2d", name: "\u3010\u62fc\u591a\u591a\u3011\u6842\u82b1\u9178\u6885\u6c64\u901f\u6eb6\u9178\u6885\u7c89\uff08\u7b2c1\u5355\u00b7\u53d15\u888b\uff09", amount: 14.3, payment: "TNG eWallet (\u5e97\u4e3b\u57ab\u4ed8\u5f85\u62a5\u9500)", ref: "261117-617338704190074", handled: "\u5e97\u4e3b\u57ab\u4ed8", notes: "\u7545\u98ce\u5761\u9178\u6885\u6676\u7c89\u53d15\u888b (\u5b9e\u4ed8\u00a523.06\uff0cTnG\u6263\u6b3eRM14.30)" },
-          { id: "exp_pdd_20261117_2", date: "2026-11-17", category: "\u65b0\u996e\u54c1\u539f\u6599\u91c7\u8d2d", name: "\u3010\u62fc\u591a\u591a\u3011\u6842\u82b1\u9178\u6885\u6c64\u901f\u6eb6\u9178\u6885\u7c89\uff08\u7b2c2\u5355\u00b7\u53d15\u888b\uff09", amount: 14.3, payment: "TNG eWallet (\u5e97\u4e3b\u57ab\u4ed8\u5f85\u62a5\u9500)", ref: "261117-617338704190075", handled: "\u5e97\u4e3b\u57ab\u4ed8", notes: "\u7545\u98ce\u5761\u9178\u6885\u6676\u7c89\u53d15\u888b (\u5b9e\u4ed8\u00a523.06\uff0cTnG\u6263\u6b3eRM14.30)" },
-          { id: "exp_pdd_20261117_3", date: "2026-11-17", category: "\u65b0\u996e\u54c1\u539f\u6599\u91c7\u8d2d", name: "\u3010\u62fc\u591a\u591a\u3011\u6842\u82b1\u9178\u6885\u6c64\u901f\u6eb6\u9178\u6885\u7c89\uff08\u7b2c3\u5355\u00b7\u53d15\u888b\uff09", amount: 14.3, payment: "TNG eWallet (\u5e97\u4e3b\u57ab\u4ed8\u5f85\u62a5\u9500)", ref: "261117-617338704190076", handled: "\u5e97\u4e3b\u57ab\u4ed8", notes: "\u7545\u98ce\u5761\u9178\u6885\u6676\u7c89\u53d15\u888b (\u5b9e\u4ed8\u00a523.06\uff0cTnG\u6263\u6b3eRM14.30)" },
-          { id: "exp_pdd_20261119_1", date: "2026-11-19", category: "\u65b0\u996e\u54c1\u539f\u6599\u91c7\u8d2d", name: "\u3010\u62fc\u591a\u591a\u3011\u51bb\u5e72\u67e0\u6aac\u7247\u7279\u7ea7\u65e0\u7c7d\u8584\u5207\u7247 100g\uff082\u7f50\uff09", amount: 6.72, payment: "TNG eWallet (\u5e97\u4e3b\u57ab\u4ed8\u5f85\u62a5\u9500)", ref: "261119-482019561840074", handled: "\u5e97\u4e3b\u57ab\u4ed8", notes: "\u67e0\u6aac\u51b0\u7ea2\u8336\u539f\u6599 (\u5b9e\u4ed8\u00a510.95\uff0cTnG\u6263\u6b3eRM6.72)" },
-          { id: "exp_pdd_20261119_2", date: "2026-11-19", category: "\u65b0\u996e\u54c1\u539f\u6599\u91c7\u8d2d", name: "\u3010\u62fc\u591a\u591a\u3011\u6842\u82b1\u9178\u6885\u6c64\u901f\u6eb6\u9178\u6885\u7c89\u6279\u53d1\u51fa\u9910\u88c5\uff08\u53d125\u888b\uff09", amount: 44.61, payment: "TNG eWallet (\u5e97\u4e3b\u57ab\u4ed8\u5f85\u62a5\u9500)", ref: "261119-370367578430074", handled: "\u5e97\u4e3b\u57ab\u4ed8", notes: "\u7545\u98ce\u5761\u4e703\u90012\u591a\u4ef6\u6298\u76f4\u53d125\u888b (\u5b9e\u4ed8\u00a571.53\uff0cTnG\u6263\u6b3eRM44.61)" },
-          { id: "exp_pdd_20261119_3", date: "2026-11-19", category: "\u65b0\u996e\u54c1\u539f\u6599\u91c7\u8d2d", name: "【拼多多】燕锦窝浓缩柠檬红茶浓缩膏 1.3kg/瓶（5瓶共6.5kg）", amount: 43.91, payment: "TNG eWallet (\u5e97\u4e3b\u57ab\u4ed8\u5f85\u62a5\u9500)", ref: "261119-159048261490074", handled: "\u5e97\u4e3b\u57ab\u4ed8", notes: "\u67e0\u6aac\u51b0\u7ea2\u8336\u4e13\u7528\u8336\u6d46\u539f\u65995\u74f6 (\u5b9e\u4ed8\u00a570.40\uff0cTnG\u6263\u6b3eRM43.91)" },
           { id: "exp_pdd_20261124", date: "2026-11-24", category: "\u8425\u9500\u63a8\u5e7f\u4e0e\u5e7f\u544a\u8d39", name: "\u3010\u62fc\u591a\u591a\u3011\u95e8\u5e02\u5b9a\u5236\u4e2a\u6027\u4f01\u4e1aLogo\u70eb\u91d1\u5229\u662f\u5c01\u7ea2\u5305\u888b\uff0823\u4efd\uff09", amount: 136.49, payment: "TNG eWallet (\u5e97\u4e3b\u57ab\u4ed8\u5f85\u62a5\u9500)", ref: "261124-366382999870074", handled: "\u5e97\u4e3b\u57ab\u4ed8", notes: "\u5efa\u521b\u7eb8\u54c1\u5de5\u5382\u5e97 \u94dc\u7248\u7eb8\u70eb\u91d1\u5b9a\u5236\u7ea2\u5305\u888b23\u4efd (\u5b9e\u4ed8\u00a5218.46\uff0cTnG\u6263\u6b3eRM136.49)" },
           { id: "exp_pdd_20261128", date: "2026-11-28", category: "\u6253\u5305\u4e0e\u5916\u5356\u8017\u6750", name: "\u3010\u62fc\u591a\u591a\u3011\u540e\u53a8\u9910\u996e\u4e13\u7528\u4e00\u6b21\u6027\u53a8\u5e08\u6761\u5f62\u9632\u5c18\u7f51\u5e3d 19\u53cc\u7b4b\u767d\u8272\uff08300\u53ea\uff09", amount: 10.69, payment: "TNG eWallet (\u5e97\u4e3b\u57ab\u4ed8\u5f85\u62a5\u9500)", ref: "261128-518017585470074", handled: "\u5e97\u4e3b\u57ab\u4ed8", notes: "\u62e5\u6709\u767e\u8d27 19\u53cc\u7b4b\u767d\u8272\u9632\u5c18\u900f\u6c14\u7f51\u5e3d300\u53ea (\u5b9e\u4ed8\u00a517.12\uff0cTnG\u6263\u6b3eRM10.69)" },
           { id: "exp_pdd_20261129_1", date: "2026-11-29", category: "\u6742\u9879\u7ef4\u4fee\u4e0e\u7ef4\u62a4", name: "\u3010\u62fc\u591a\u591a\u3011\u95e8\u5e02\u81ea\u52a9\u8c03\u6599\u533a\u4e9a\u514b\u529b\u52a0\u539a\u6807\u8bc6\u63d0\u793a\u724c 25x10cm\uff081\u5757\uff09", amount: 3.57, payment: "TNG eWallet (\u5e97\u4e3b\u57ab\u4ed8\u5f85\u62a5\u9500)", ref: "261129-639610458430074", handled: "\u5e97\u4e3b\u57ab\u4ed8", notes: "\u7ebd\u60a6\u6587\u5316\u7528\u54c1 \u81ea\u52a9\u8c03\u6599\u533a\u6807\u8bc6\u724c25x10cm (\u5b9e\u4ed8\u00a55.72\uff0cTnG\u6263\u6b3eRM3.57)" },
           { id: "exp_pdd_20261129_2", date: "2026-11-29", category: "\u6742\u9879\u7ef4\u4fee\u4e0e\u7ef4\u62a4", name: "\u3010\u62fc\u591a\u591a\u3011\u540e\u53a8\u5546\u7528\u5927\u53f7\u957f\u65b9\u5f62\u6298\u53e0\u9632\u5c18\u9632\u82cd\u8747\u83dc\u7f69 70x50cm\uff081\u4e2a\uff09", amount: 3.96, payment: "TNG eWallet (\u5e97\u4e3b\u57ab\u4ed8\u5f85\u62a5\u9500)", ref: "261129-581225736510074", handled: "\u5e97\u4e3b\u57ab\u4ed8", notes: "\u599e\u599e\u5c45\u5bb6\u65e5\u7528 \u7c97\u9aa8\u67b6\u5546\u7528\u957f\u65b9\u5f62\u9632\u82cd\u8747\u7f6970x50cm (\u5b9e\u4ed8\u00a56.34\uff0cTnG\u6263\u6b3eRM3.96)" },
-          { id: "exp_pdd_20261130", date: "2026-11-30", category: "新饮品原料采购", name: "【拼多多】燕锦窝商用柠檬红茶浓缩汁 25kg大桶（50斤餐饮专用浓浆）", amount: 110.30, payment: "TNG eWallet (店主垫付待报销)", ref: "261130-456759775550074", handled: "店主垫付", notes: "燕锦窝官方旗舰店 25kg商用大桶 (实付¥176.67，TnG扣款RM110.30)" },
-          { id: "exp_pdd_20261201", date: "2026-12-01", category: "食材与辅料采购", name: "【拼多多】赫之仔A级咸味芝麻拌饭海苔碎 500g（1罐）", amount: 8.12, payment: "TNG eWallet (店主垫付待报销)", ref: "261201-656156987710074", handled: "店主垫付", notes: "赫之仔食品企业店 A级拌饭海苔碎500g*1罐 (实付¥12.95含运费¥8与SST¥0.45，TnG扣款RM8.12)" },
-          { id: "exp_99sm_20261203", date: "2026-12-03", category: "食材与辅料采购", name: "【99 Speedmart】Kimball Mayonis D Lite 美乃滋沙拉酱 (1瓶)", amount: 10.90, payment: "VISA (店主垫付待报销)", ref: "256221522/102/T0484", handled: "店主垫付", notes: "99 Speedmart Mount Austin 2 (单号614923，VISA刷卡RM10.90，2027-01-01前可于99einvoice.com申请LHDN电子发票)" }
         ];
         
         ensureFixedMonthlyOpex('2026-11');
@@ -2503,7 +2488,7 @@ function loadDataFromStorage() {
       }
 
       // 4. 供应商进货账单 (汇丰贸易 2026年 1-9月 54 笔真实采购账单，总额 RM 48,043.74)
-      const localSupp = localStorage.getItem('laiwan_finance_suppliers_v6');
+      const localSupp = localStorage.getItem('laiwan_finance_suppliers_v7');
       if (localSupp !== null) {
         try { suppliersList = JSON.parse(localSupp); } catch(e) { suppliersList = DEFAULT_SUPPLIERS; }
       }
@@ -2999,10 +2984,12 @@ function loadDataFromStorage() {
         localStorage.removeItem('laiwan_finance_expenses_v36');
         localStorage.removeItem('laiwan_finance_expenses_v37');
         localStorage.removeItem('laiwan_finance_expenses_v38');
+        localStorage.removeItem('laiwan_finance_expenses_v39');
         localStorage.removeItem('laiwan_finance_delivery_v27');
         localStorage.removeItem('laiwan_finance_delivery_v28');
         localStorage.removeItem('laiwan_finance_delivery_v29');
         localStorage.removeItem('laiwan_finance_suppliers_v6');
+        localStorage.removeItem('laiwan_finance_suppliers_v7');
         expensesList = [];
         deliveryList = [];
         loadDataFromStorage();
@@ -3012,13 +2999,13 @@ function loadDataFromStorage() {
     }
 
 function saveExpensesToStorage() {
-      localStorage.setItem('laiwan_finance_expenses_v38', JSON.stringify(expensesList));
+      localStorage.setItem('laiwan_finance_expenses_v39', JSON.stringify(expensesList));
     }
     function saveDayNotesToStorage() {
       localStorage.setItem('laiwan_finance_day_notes_v2', JSON.stringify(dayNotesMap));
     }
     function saveSuppliersToStorage() {
-      localStorage.setItem('laiwan_finance_suppliers_v6', JSON.stringify(suppliersList));
+      localStorage.setItem('laiwan_finance_suppliers_v7', JSON.stringify(suppliersList));
     }
     function saveCustomRevToStorage() {
       localStorage.setItem('laiwan_finance_custom_rev_v2', JSON.stringify(customRevenueList));
@@ -4459,6 +4446,29 @@ function renderSuppliersTable() {
         const [yy, mm] = activeMonth.split('-').map(Number);
         const lastDay = new Date(yy, mm, 0).getDate();
         safePnlSet('pnl-statement-subtitle', `核算周期: ${yy}年 ${mm}月 1日 至 ${yy}年 ${mm}月 ${lastDay}日 | 币种: MYR (林吉特)`);
+      }
+
+      // 动态填入板块二：COGS 食材与原料采购分类明细 (#pnl-cogs-breakdown)
+      const cogsBreakdownEl = document.getElementById('pnl-cogs-breakdown');
+      if (cogsBreakdownEl) {
+        if (currentSupp.length === 0) {
+          cogsBreakdownEl.innerHTML = `<div class="py-2 text-xs text-slate-400">当月暂无已录入的食材与原料采购账单 (COGS)</div>`;
+        } else {
+          const supCatMap = {};
+          currentSupp.forEach(item => {
+            const cat = item.category || '食材与原料采购';
+            if (!supCatMap[cat]) supCatMap[cat] = { amount: 0, count: 0 };
+            supCatMap[cat].amount += (item.amount || 0);
+            supCatMap[cat].count += 1;
+          });
+          const sortedSupCats = Object.entries(supCatMap).sort((a, b) => b[1].amount - a[1].amount);
+          cogsBreakdownEl.innerHTML = sortedSupCats.map(([cat, info], idx) => `
+            <div class="py-1.5 flex justify-between" style="color: var(--text-secondary);">
+              <span>${idx + 1}. ${cat} <span class="text-[11px] opacity-70">(${info.count} 笔)</span></span>
+              <span class="text-current font-semibold">RM ${info.amount.toLocaleString('en-US', {minimumFractionDigits: 2})}</span>
+            </div>
+          `).join('');
+        }
       }
 
       // 动态填入板块四：OPEX 分类明细 (#pnl-opex-breakdown)
