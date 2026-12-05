@@ -550,6 +550,7 @@
               <option value="柜台零用金(Petty Cash)">零用金</option>
               <option value="打包与外卖耗材">打包耗材</option>
               <option value="杂项维修与维护">维修杂项</option>
+              <option value="清洁卫生与消杀">清洁卫生与消杀</option>
               <option value="新饮品原料采购">新饮品原料采购 (PDD)</option>
               <option value="食材与辅料采购">食材与辅料采购 (PDD)</option>
               <option value="营销推广与广告费">营销推广与定制物料</option>
@@ -1629,6 +1630,7 @@ function doPost(e) {
               <option value="柜台零用金(Petty Cash)">柜台零用金 (Petty Cash)</option>
               <option value="打包与外卖耗材">打包与外卖耗材</option>
               <option value="杂项维修与维护">杂项维修与维护</option>
+              <option value="清洁卫生与消杀">清洁卫生与消杀 (Hygiene & Pest Control)</option>
               <option value="新饮品原料采购">新饮品原料采购 (PDD/淘宝)</option>
               <option value="食材与辅料采购">食材与辅料采购 (PDD/淘宝)</option>
               <option value="营销推广与广告费">营销推广与定制物料</option>
@@ -2294,7 +2296,7 @@ function loadDataFromStorage() {
       }
 
       // 1. 杂支
-      const localExp = localStorage.getItem('laiwan_finance_expenses_v39');
+      const localExp = localStorage.getItem('laiwan_finance_expenses_v40');
       if (localExp) {
         try { expensesList = JSON.parse(localExp); } catch(e) {}
       }
@@ -2461,6 +2463,7 @@ function loadDataFromStorage() {
           { id: "exp_pdd_20261128", date: "2026-11-28", category: "\u6253\u5305\u4e0e\u5916\u5356\u8017\u6750", name: "\u3010\u62fc\u591a\u591a\u3011\u540e\u53a8\u9910\u996e\u4e13\u7528\u4e00\u6b21\u6027\u53a8\u5e08\u6761\u5f62\u9632\u5c18\u7f51\u5e3d 19\u53cc\u7b4b\u767d\u8272\uff08300\u53ea\uff09", amount: 10.69, payment: "TNG eWallet (\u5e97\u4e3b\u57ab\u4ed8\u5f85\u62a5\u9500)", ref: "261128-518017585470074", handled: "\u5e97\u4e3b\u57ab\u4ed8", notes: "\u62e5\u6709\u767e\u8d27 19\u53cc\u7b4b\u767d\u8272\u9632\u5c18\u900f\u6c14\u7f51\u5e3d300\u53ea (\u5b9e\u4ed8\u00a517.12\uff0cTnG\u6263\u6b3eRM10.69)" },
           { id: "exp_pdd_20261129_1", date: "2026-11-29", category: "\u6742\u9879\u7ef4\u4fee\u4e0e\u7ef4\u62a4", name: "\u3010\u62fc\u591a\u591a\u3011\u95e8\u5e02\u81ea\u52a9\u8c03\u6599\u533a\u4e9a\u514b\u529b\u52a0\u539a\u6807\u8bc6\u63d0\u793a\u724c 25x10cm\uff081\u5757\uff09", amount: 3.57, payment: "TNG eWallet (\u5e97\u4e3b\u57ab\u4ed8\u5f85\u62a5\u9500)", ref: "261129-639610458430074", handled: "\u5e97\u4e3b\u57ab\u4ed8", notes: "\u7ebd\u60a6\u6587\u5316\u7528\u54c1 \u81ea\u52a9\u8c03\u6599\u533a\u6807\u8bc6\u724c25x10cm (\u5b9e\u4ed8\u00a55.72\uff0cTnG\u6263\u6b3eRM3.57)" },
           { id: "exp_pdd_20261129_2", date: "2026-11-29", category: "\u6742\u9879\u7ef4\u4fee\u4e0e\u7ef4\u62a4", name: "\u3010\u62fc\u591a\u591a\u3011\u540e\u53a8\u5546\u7528\u5927\u53f7\u957f\u65b9\u5f62\u6298\u53e0\u9632\u5c18\u9632\u82cd\u8747\u83dc\u7f69 70x50cm\uff081\u4e2a\uff09", amount: 3.96, payment: "TNG eWallet (\u5e97\u4e3b\u57ab\u4ed8\u5f85\u62a5\u9500)", ref: "261129-581225736510074", handled: "\u5e97\u4e3b\u57ab\u4ed8", notes: "\u599e\u599e\u5c45\u5bb6\u65e5\u7528 \u7c97\u9aa8\u67b6\u5546\u7528\u957f\u65b9\u5f62\u9632\u82cd\u8747\u7f6970x50cm (\u5b9e\u4ed8\u00a56.34\uff0cTnG\u6263\u6b3eRM3.96)" },
+          { id: "exp_pdd_20261205", date: "2026-12-05", category: "清洁卫生与消杀", name: "【拼多多】佰凌强力蟑螂屋蟑螂粘板魔盒（5张+5包诱饵）", amount: 1.57, payment: "TNG eWallet (店主垫付待报销)", ref: "261205-428899090750074", handled: "店主垫付", notes: "显眼包蟑螂屋小百货 厨房无毒灭蟑粘板5张+5包诱饵 (原价¥7.25用¥5券实付¥2.48含SST¥0.23，TnG扣款RM1.57，交易号TP26120510001676614943558)" }
         ];
         
         ensureFixedMonthlyOpex('2026-11');
@@ -2985,6 +2988,7 @@ function loadDataFromStorage() {
         localStorage.removeItem('laiwan_finance_expenses_v37');
         localStorage.removeItem('laiwan_finance_expenses_v38');
         localStorage.removeItem('laiwan_finance_expenses_v39');
+        localStorage.removeItem('laiwan_finance_expenses_v40');
         localStorage.removeItem('laiwan_finance_delivery_v27');
         localStorage.removeItem('laiwan_finance_delivery_v28');
         localStorage.removeItem('laiwan_finance_delivery_v29');
@@ -2999,7 +3003,7 @@ function loadDataFromStorage() {
     }
 
 function saveExpensesToStorage() {
-      localStorage.setItem('laiwan_finance_expenses_v39', JSON.stringify(expensesList));
+      localStorage.setItem('laiwan_finance_expenses_v40', JSON.stringify(expensesList));
     }
     function saveDayNotesToStorage() {
       localStorage.setItem('laiwan_finance_day_notes_v2', JSON.stringify(dayNotesMap));
