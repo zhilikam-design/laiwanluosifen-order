@@ -2075,6 +2075,9 @@ function doPost(e) {
       {"id": "sup_pdd_20261130", "date": "2026-11-30", "supplier": "拼多多 PDD (店主垫付)", "category": "饮品原料采购", "invNo": "261130-456759775550074", "amount": 110.3, "status": "已结清", "receiptNo": "TNG eWallet (待报销)", "items": "燕锦窝商用柠檬红茶浓缩汁 25kg大桶 (50斤餐饮专用浓浆 | 实付¥176.67，TnG扣款RM110.30)"},
       {"id": "sup_pdd_20261201", "date": "2026-12-01", "supplier": "拼多多 PDD (店主垫付)", "category": "食材与辅料采购", "invNo": "261201-656156987710074", "amount": 8.12, "status": "已结清", "receiptNo": "TNG eWallet (待报销)", "items": "赫之仔A级咸味芝麻拌饭海苔碎 500g*1罐 (实付¥12.95含运费¥8+SST¥0.45，TnG扣款RM8.12)"},
       {"id": "sup_99sm_20261203", "date": "2026-12-03", "supplier": "99 Speedmart (店主垫付)", "category": "食材与辅料采购", "invNo": "256221522/102/T0484", "amount": 10.9, "status": "已结清", "receiptNo": "VISA 刷卡 (待报销)", "items": "Kimball Mayonis D Lite 美乃滋沙拉酱 1瓶 (单号614923，Mount Austin 2)"},
+      {"id": "sup_pdd_20261214_1", "date": "2026-12-14", "supplier": "拼多多 PDD (店主垫付)", "category": "食材与辅料采购", "invNo": "261214-350643863870074", "amount": 5.82, "status": "已结清", "receiptNo": "TNG eWallet (待报销)", "items": "康雅酷原味冰粉粉商用装 20g*10袋 (实付¥9.20含SST¥0.84，TnG扣款RM5.82，交易号TP26121410001826280622272)"},
+      {"id": "sup_pdd_20261214_2", "date": "2026-12-14", "supplier": "拼多多 PDD (店主垫付)", "category": "食材与辅料采购", "invNo": "261214-385802627390074", "amount": 3.77, "status": "已结清", "receiptNo": "TNG eWallet (待报销)", "items": "雅味滋液体红糖浆 250g*1瓶 糍粑/冰粉配料 (实付¥5.96含SST¥0.54，TnG扣款RM3.77，交易号TP26121400001827237250048)"},
+      {"id": "sup_pdd_20261214_3", "date": "2026-12-14", "supplier": "拼多多 PDD (店主垫付)", "category": "食材与辅料采购", "invNo": "261214-616919273790074", "amount": 6.81, "status": "已结清", "receiptNo": "TNG eWallet (待报销)", "items": "黎幻冰粉配料3罐装 花生碎+山楂碎+葡萄干 100g*3罐 (实付¥10.78含SST¥0.98，TnG扣款RM6.81，交易号TP26121410001826246857458)"},
       {"id":"sup_zc_20260121","date":"2026-01-21","supplier":"众城配送中心","category":"螺蛳粉核心调料与干粉","invNo":"XS-20260121-008","amount":6820,"status":"已结清","receiptNo":"对公转账/微信","items":"华农螺蛳粉1.2(15包), 螺蛳膏(4箱), 螺蛳酱(2箱), 鲜味宝(2箱), 酸豆角(10箱), 豆腐乳(10箱), 柳州酸笋丝(10箱), 农家酸笋丝(5件)"},
       {"id":"sup_zc_20260415","date":"2026-04-16","supplier":"众城配送中心","category":"螺蛳粉核心调料与干粉","invNo":"XS-20260415-005","amount":9482,"status":"已结清","receiptNo":"对公转账/微信","items":"华农螺蛳粉1.2(25包), 螺蛳料(4箱), 螺蛳精(4箱), 鲜味宝(3箱), 柳州酸笋丝(20箱), 农家酸笋丝(10件), 豆腐乳(15箱), 小米粉(1包)"},
       {"id":"sup_zc_20260625","date":"2026-06-25","supplier":"众城配送中心","category":"螺蛳粉核心调料与干粉","invNo":"XS-20260625-002","amount":8550,"status":"已结清","receiptNo":"对公转账/微信","items":"小米粉(10包), 华农螺蛳粉1.2(10包), 螺蛳料(4箱), 螺蛳精(4箱), 鲜味宝(4箱), 柳州酸笋丝(20箱), 农家酸笋丝(10件), 酸豆角(10箱), 豆腐乳(15箱)"},
@@ -2297,7 +2300,7 @@ function loadDataFromStorage() {
       }
 
       // 1. 杂支
-      const localExp = localStorage.getItem('laiwan_finance_expenses_v40');
+      const localExp = localStorage.getItem('laiwan_finance_expenses_v41');
       if (localExp) {
         try { expensesList = JSON.parse(localExp); } catch(e) {}
       }
@@ -2464,7 +2467,9 @@ function loadDataFromStorage() {
           { id: "exp_pdd_20261128", date: "2026-11-28", category: "\u6253\u5305\u4e0e\u5916\u5356\u8017\u6750", name: "\u3010\u62fc\u591a\u591a\u3011\u540e\u53a8\u9910\u996e\u4e13\u7528\u4e00\u6b21\u6027\u53a8\u5e08\u6761\u5f62\u9632\u5c18\u7f51\u5e3d 19\u53cc\u7b4b\u767d\u8272\uff08300\u53ea\uff09", amount: 10.69, payment: "TNG eWallet (\u5e97\u4e3b\u57ab\u4ed8\u5f85\u62a5\u9500)", ref: "261128-518017585470074", handled: "\u5e97\u4e3b\u57ab\u4ed8", notes: "\u62e5\u6709\u767e\u8d27 19\u53cc\u7b4b\u767d\u8272\u9632\u5c18\u900f\u6c14\u7f51\u5e3d300\u53ea (\u5b9e\u4ed8\u00a517.12\uff0cTnG\u6263\u6b3eRM10.69)" },
           { id: "exp_pdd_20261129_1", date: "2026-11-29", category: "\u6742\u9879\u7ef4\u4fee\u4e0e\u7ef4\u62a4", name: "\u3010\u62fc\u591a\u591a\u3011\u95e8\u5e02\u81ea\u52a9\u8c03\u6599\u533a\u4e9a\u514b\u529b\u52a0\u539a\u6807\u8bc6\u63d0\u793a\u724c 25x10cm\uff081\u5757\uff09", amount: 3.57, payment: "TNG eWallet (\u5e97\u4e3b\u57ab\u4ed8\u5f85\u62a5\u9500)", ref: "261129-639610458430074", handled: "\u5e97\u4e3b\u57ab\u4ed8", notes: "\u7ebd\u60a6\u6587\u5316\u7528\u54c1 \u81ea\u52a9\u8c03\u6599\u533a\u6807\u8bc6\u724c25x10cm (\u5b9e\u4ed8\u00a55.72\uff0cTnG\u6263\u6b3eRM3.57)" },
           { id: "exp_pdd_20261129_2", date: "2026-11-29", category: "\u6742\u9879\u7ef4\u4fee\u4e0e\u7ef4\u62a4", name: "\u3010\u62fc\u591a\u591a\u3011\u540e\u53a8\u5546\u7528\u5927\u53f7\u957f\u65b9\u5f62\u6298\u53e0\u9632\u5c18\u9632\u82cd\u8747\u83dc\u7f69 70x50cm\uff081\u4e2a\uff09", amount: 3.96, payment: "TNG eWallet (\u5e97\u4e3b\u57ab\u4ed8\u5f85\u62a5\u9500)", ref: "261129-581225736510074", handled: "\u5e97\u4e3b\u57ab\u4ed8", notes: "\u599e\u599e\u5c45\u5bb6\u65e5\u7528 \u7c97\u9aa8\u67b6\u5546\u7528\u957f\u65b9\u5f62\u9632\u82cd\u8747\u7f6970x50cm (\u5b9e\u4ed8\u00a56.34\uff0cTnG\u6263\u6b3eRM3.96)" },
-          { id: "exp_pdd_20261205", date: "2026-12-05", category: "清洁卫生与消杀", name: "【拼多多】佰凌强力蟑螂屋蟑螂粘板魔盒（5张+5包诱饵）", amount: 1.57, payment: "TNG eWallet (店主垫付待报销)", ref: "261205-428899090750074", handled: "店主垫付", notes: "显眼包蟑螂屋小百货 厨房无毒灭蟑粘板5张+5包诱饵 (原价¥7.25用¥5券实付¥2.48含SST¥0.23，TnG扣款RM1.57，交易号TP26120510001676614943558)" }
+          { id: "exp_pdd_20261205", date: "2026-12-05", category: "清洁卫生与消杀", name: "【拼多多】佰凌强力蟑螂屋蟑螂粘板魔盒（5张+5包诱饵）", amount: 1.57, payment: "TNG eWallet (店主垫付待报销)", ref: "261205-428899090750074", handled: "店主垫付", notes: "显眼包蟑螂屋小百货 厨房无毒灭蟑粘板5张+5包诱饵 (原价¥7.25用¥5券实付¥2.48含SST¥0.23，TnG扣款RM1.57，交易号TP26120510001676614943558)" },
+          { id: "exp_pdd_20261207", date: "2026-12-07", category: "杂项维修与维护", name: "【拼多多】吸门式胡桃木质磁吸中式铜风铃（进门提醒门铃）", amount: 2.78, payment: "TNG eWallet (店主垫付待报销)", ref: "261207-443264612670074", handled: "店主垫付", notes: "芒果宠物木屋 优质款胡桃色磁吸+背胶铜铃铛×1 (实付¥4.38含SST¥0.40，TnG扣款RM2.78，交易号TP26120710001718318178187)" },
+          { id: "exp_pdd_20261214", date: "2026-12-14", category: "打包与外卖耗材", name: "【拼多多】碗博士一次性冰粉甜品打包碗 420mL（碗底+盖子+勺子 50套）", amount: 15.79, payment: "TNG eWallet (店主垫付待报销)", ref: "261214-641162361150074", handled: "店主垫付", notes: "碗博士旗舰店 420mL吸塑冰粉碗+盖+勺50套 (实付¥24.98含SST¥2.27，TnG扣款RM15.79，交易号TP26121400001827287444705)" }
         ];
         
         ensureFixedMonthlyOpex('2026-11');
@@ -2492,7 +2497,7 @@ function loadDataFromStorage() {
       }
 
       // 4. 供应商进货账单 (汇丰贸易 2026年 1-9月 54 笔真实采购账单，总额 RM 48,043.74)
-      const localSupp = localStorage.getItem('laiwan_finance_suppliers_v7');
+      const localSupp = localStorage.getItem('laiwan_finance_suppliers_v8');
       if (localSupp !== null) {
         try { suppliersList = JSON.parse(localSupp); } catch(e) { suppliersList = DEFAULT_SUPPLIERS; }
       }
@@ -3004,13 +3009,13 @@ function loadDataFromStorage() {
     }
 
 function saveExpensesToStorage() {
-      localStorage.setItem('laiwan_finance_expenses_v40', JSON.stringify(expensesList));
+      localStorage.setItem('laiwan_finance_expenses_v41', JSON.stringify(expensesList));
     }
     function saveDayNotesToStorage() {
       localStorage.setItem('laiwan_finance_day_notes_v2', JSON.stringify(dayNotesMap));
     }
     function saveSuppliersToStorage() {
-      localStorage.setItem('laiwan_finance_suppliers_v7', JSON.stringify(suppliersList));
+      localStorage.setItem('laiwan_finance_suppliers_v8', JSON.stringify(suppliersList));
     }
     function saveCustomRevToStorage() {
       localStorage.setItem('laiwan_finance_custom_rev_v2', JSON.stringify(customRevenueList));
