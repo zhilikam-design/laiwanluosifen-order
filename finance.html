@@ -2079,6 +2079,7 @@ function doPost(e) {
       {"id": "sup_pdd_20261214_2", "date": "2026-12-14", "supplier": "拼多多 PDD (店主垫付)", "category": "食材与辅料采购", "invNo": "261214-385802627390074", "amount": 3.77, "status": "已结清", "receiptNo": "TNG eWallet (待报销)", "items": "雅味滋液体红糖浆 250g*1瓶 糍粑/冰粉配料 (实付¥5.96含SST¥0.54，TnG扣款RM3.77，交易号TP26121400001827237250048)"},
       {"id": "sup_pdd_20261214_3", "date": "2026-12-14", "supplier": "拼多多 PDD (店主垫付)", "category": "食材与辅料采购", "invNo": "261214-616919273790074", "amount": 6.81, "status": "已结清", "receiptNo": "TNG eWallet (待报销)", "items": "黎幻冰粉配料3罐装 花生碎+山楂碎+葡萄干 100g*3罐 (实付¥10.78含SST¥0.98，TnG扣款RM6.81，交易号TP26121410001826246857458)"},
       {"id": "sup_pdd_20261214_4", "date": "2026-12-14", "supplier": "拼多多 PDD (店主垫付)", "category": "食材与辅料采购", "invNo": "261214-567877353790074", "amount": 3.95, "status": "已结清", "receiptNo": "TNG eWallet (待报销)", "items": "桂序广西桂林食用金桂花干桂花 买二发三到手3罐 冰粉/桂花酸梅水原料 (实付¥6.25含SST¥0.57，TnG扣款RM3.95，交易号TP26121410001828005703218)"},
+      {"id": "sup_pdd_20261215_1", "date": "2026-12-15", "supplier": "拼多多 PDD (店主垫付)", "category": "食材与辅料采购", "invNo": "261215-574472917310074", "amount": 11.7, "status": "已结清", "receiptNo": "TNG eWallet (待报销)", "items": "康大婶免煮冰豆花粉 500g/袋 新客试用装 甜品原料 (实付¥18.59含SST¥1.69，TnG扣款RM11.70，交易号TP26121500001842711785811)"},
       {"id":"sup_zc_20260121","date":"2026-01-21","supplier":"众城配送中心","category":"螺蛳粉核心调料与干粉","invNo":"XS-20260121-008","amount":6820,"status":"已结清","receiptNo":"对公转账/微信","items":"华农螺蛳粉1.2(15包), 螺蛳膏(4箱), 螺蛳酱(2箱), 鲜味宝(2箱), 酸豆角(10箱), 豆腐乳(10箱), 柳州酸笋丝(10箱), 农家酸笋丝(5件)"},
       {"id":"sup_zc_20260415","date":"2026-04-16","supplier":"众城配送中心","category":"螺蛳粉核心调料与干粉","invNo":"XS-20260415-005","amount":9482,"status":"已结清","receiptNo":"对公转账/微信","items":"华农螺蛳粉1.2(25包), 螺蛳料(4箱), 螺蛳精(4箱), 鲜味宝(3箱), 柳州酸笋丝(20箱), 农家酸笋丝(10件), 豆腐乳(15箱), 小米粉(1包)"},
       {"id":"sup_zc_20260625","date":"2026-06-25","supplier":"众城配送中心","category":"螺蛳粉核心调料与干粉","invNo":"XS-20260625-002","amount":8550,"status":"已结清","receiptNo":"对公转账/微信","items":"小米粉(10包), 华农螺蛳粉1.2(10包), 螺蛳料(4箱), 螺蛳精(4箱), 鲜味宝(4箱), 柳州酸笋丝(20箱), 农家酸笋丝(10件), 酸豆角(10箱), 豆腐乳(15箱)"},
@@ -2498,7 +2499,7 @@ function loadDataFromStorage() {
       }
 
       // 4. 供应商进货账单 (汇丰贸易 2026年 1-9月 54 笔真实采购账单，总额 RM 48,043.74)
-      const localSupp = localStorage.getItem('laiwan_finance_suppliers_v9');
+      const localSupp = localStorage.getItem('laiwan_finance_suppliers_v10');
       if (localSupp !== null) {
         try { suppliersList = JSON.parse(localSupp); } catch(e) { suppliersList = DEFAULT_SUPPLIERS; }
       }
@@ -3001,6 +3002,8 @@ function loadDataFromStorage() {
         localStorage.removeItem('laiwan_finance_delivery_v29');
         localStorage.removeItem('laiwan_finance_suppliers_v6');
         localStorage.removeItem('laiwan_finance_suppliers_v7');
+        localStorage.removeItem('laiwan_finance_suppliers_v8');
+        localStorage.removeItem('laiwan_finance_suppliers_v9');
         expensesList = [];
         deliveryList = [];
         loadDataFromStorage();
@@ -3016,7 +3019,7 @@ function saveExpensesToStorage() {
       localStorage.setItem('laiwan_finance_day_notes_v2', JSON.stringify(dayNotesMap));
     }
     function saveSuppliersToStorage() {
-      localStorage.setItem('laiwan_finance_suppliers_v9', JSON.stringify(suppliersList));
+      localStorage.setItem('laiwan_finance_suppliers_v10', JSON.stringify(suppliersList));
     }
     function saveCustomRevToStorage() {
       localStorage.setItem('laiwan_finance_custom_rev_v2', JSON.stringify(customRevenueList));
