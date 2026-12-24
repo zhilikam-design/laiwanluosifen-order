@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-theme="dark">
+<html lang="zh-CN" data-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -102,120 +102,98 @@
 </head>
 <body class="min-h-screen flex flex-col antialiased selection:bg-emerald-500 selection:text-white">
 
-  <!-- 顶部金融控制台 Header -->
-  <header class="sticky top-0 z-40 border-b shadow-sm backdrop-blur-md" style="background-color: var(--bg-header); border-color: var(--border-subtle);">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-      
-      <!-- 品牌与门店标识 -->
-      <div class="flex items-center space-x-3.5">
-        <div class="w-10 h-10 rounded-xl bg-emerald-500 text-white flex items-center justify-center font-extrabold text-xl shadow-lg shadow-emerald-500/20">
-          <i data-lucide="line-chart" class="w-5 h-5"></i>
-        </div>
+  <!-- 顶部极简导航栏（参考 Render admin 风格） -->
+  <header class="sticky top-0 z-40 bg-gradient-to-r from-slate-900 via-emerald-950 to-slate-900 text-white shadow-md">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-15 py-2.5 flex items-center justify-between gap-2">
+
+      <!-- 品牌标识（点击随时回首页） -->
+      <button type="button" onclick="goHomeHub()" class="flex items-center gap-2.5 text-left hover:opacity-90 transition">
+        <span class="w-9 h-9 rounded-xl bg-emerald-500/25 border border-emerald-400/30 text-white flex items-center justify-center text-lg shadow-inner">🍜</span>
         <div>
-          <div class="flex items-center gap-2">
-            <h1 class="font-bold text-base sm:text-lg tracking-tight text-current flex items-center gap-1.5">
-              来碗 · 财务管理与经营决策中心
-            </h1>
-            <span class="text-[11px] px-2 py-0.5 rounded-full font-semibold" style="background-color: rgba(16, 185, 129, 0.15); color: var(--accent-emerald);">
-              Austin Heights 旗舰店
+          <div class="font-bold text-sm sm:text-base tracking-tight leading-tight flex items-center gap-2">
+            <span>来碗 · 财务记账中心</span>
+            <span class="hidden sm:inline-flex items-center gap-1 text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 font-medium">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+              2027 Ready
             </span>
           </div>
-          <div class="flex items-center gap-2 text-xs" style="color: var(--text-muted);">
-            <span>Optimy POS 底层连通</span>
-            <span>•</span>
-            <span>Google Sheet 双向同步</span>
-            <span>•</span>
-            <span id="live-datetime" class="mono">2026-09-17</span>
-          </div>
+          <div class="text-[11px] text-slate-300 leading-tight" id="live-datetime">选一个分类开始查看</div>
         </div>
-      </div>
+      </button>
 
-      <!-- 右侧控制组：深浅色切换、同步、记账 -->
-      <div class="flex items-center space-x-2 sm:space-x-3">
-        
-        <!-- 黑夜/白天模式切换按钮 -->
-        <button onclick="toggleTheme()" id="theme-toggle-btn" class="p-2 rounded-xl border text-current transition flex items-center justify-center" style="background-color: var(--bg-card-subtle); border-color: var(--border-subtle);" title="切换白天/暗夜模式">
-          <i data-lucide="sun" id="theme-icon-sun" class="w-4 h-4 hidden text-amber-400"></i>
-          <i data-lucide="moon" id="theme-icon-moon" class="w-4 h-4 text-sky-400"></i>
+      <!-- 右侧极简按钮组 -->
+      <div class="flex items-center gap-1.5 sm:gap-2">
+        <button onclick="toggleTheme()" id="theme-toggle-btn" class="p-2 rounded-lg bg-white/10 hover:bg-white/20 border border-white/10 text-white transition flex items-center justify-center" title="切换白天/暗夜模式">
+          <i data-lucide="sun" id="theme-icon-sun" class="w-4 h-4 hidden text-amber-300"></i>
+          <i data-lucide="moon" id="theme-icon-moon" class="w-4 h-4 text-sky-200"></i>
         </button>
 
-        <!-- POS 实时直连状态指示与一键同步 -->
-        <button onclick="fetchLivePOSSales(activeMonth, true)" id="btn-live-pos-sync" class="flex items-center gap-2 text-xs px-3 py-1.5 rounded-xl border font-semibold transition hover:border-emerald-500" style="background-color: var(--bg-card-subtle); border-color: var(--border-subtle);" title="点击同步 Optimy POS 系统最新营业额">
-          <span id="pos-live-dot" class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
-          <span id="pos-live-text" class="text-xs font-medium" style="color: var(--text-primary);">POS 真实数据已关联</span>
-          <i data-lucide="refresh-cw" id="pos-live-spinner" class="w-3.5 h-3.5 text-emerald-500"></i>
+        <button onclick="fetchLivePOSSales(activeMonth, true)" id="btn-live-pos-sync" class="flex items-center gap-1.5 text-xs px-2.5 py-2 rounded-lg bg-white/10 hover:bg-white/20 border border-white/10 text-white font-medium transition" title="同步 POS 营业额">
+          <span id="pos-live-dot" class="w-2 h-2 rounded-full bg-emerald-400"></span>
+          <i data-lucide="refresh-cw" id="pos-live-spinner" class="w-3.5 h-3.5 text-emerald-300"></i>
+          <span id="pos-live-text" class="hidden sm:inline text-xs">同步 POS</span>
         </button>
 
-        <!-- 刷新核算 -->
-        <button onclick="fetchLivePOSSales(activeMonth, true)" class="p-2 sm:px-3 sm:py-1.5 rounded-xl border text-xs font-medium transition flex items-center gap-1.5" style="background-color: var(--bg-card-subtle); border-color: var(--border-subtle); color: var(--text-primary);" title="从 POS 实时拉取最新数据并重新核算">
-          <i data-lucide="rotate-cw" id="refresh-spinner" class="w-3.5 h-3.5"></i>
-          <span class="hidden sm:inline">从 POS 实时更新</span>
-        </button>
-
-        <!-- 记一笔开销主按钮 -->
-        <button onclick="openAddExpenseModal()" class="text-xs px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold shadow-md shadow-emerald-600/30 transition flex items-center gap-1.5">
-          <i data-lucide="plus-circle" class="w-4 h-4"></i>
+        <button onclick="openAddExpenseModal()" class="text-xs px-3 py-2 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-white font-semibold shadow transition flex items-center gap-1">
+          <i data-lucide="plus" class="w-4 h-4"></i>
           <span>记一笔</span>
         </button>
-
-        <!-- 回到点餐前台 -->
-        <a href="index.html" class="p-2 sm:px-2.5 sm:py-1.5 rounded-xl border text-xs transition flex items-center gap-1" style="background-color: var(--bg-card-subtle); border-color: var(--border-subtle); color: var(--text-muted);" title="返回顾客点餐前台">
-          <i data-lucide="utensils" class="w-3.5 h-3.5"></i>
-          <span class="hidden md:inline">点餐前台</span>
-        </a>
       </div>
     </div>
 
-    <!-- 导航选项卡 (支持横向滑动) -->
-    <div class="border-t overflow-x-auto no-scrollbar" style="border-color: var(--border-subtle); background-color: var(--bg-header);">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex space-x-1 py-1 text-xs sm:text-sm font-medium">
-        <button onclick="switchTab('overview')" id="nav-btn-overview" class="nav-tab-btn active px-3.5 py-2 rounded-lg flex items-center gap-2 whitespace-nowrap">
+    <!-- 导航选项卡 (极简下钻子导航：默认在首页隐藏，点进主题后只显示该主题的子页) -->
+    <div id="hub-subnav-bar" class="hidden border-t overflow-x-auto no-scrollbar" style="border-color: var(--border-subtle); background-color: var(--bg-header);">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center space-x-1 py-1.5 text-xs sm:text-sm font-medium">
+        <button type="button" onclick="goHomeHub()" class="px-3 py-1.5 rounded-lg border flex items-center gap-1.5 whitespace-nowrap mr-2 hover:bg-slate-500/10 transition" style="border-color: var(--border-subtle); color: var(--text-primary);">
+          <i data-lucide="home" class="w-3.5 h-3.5"></i>
+          <span>首页</span>
+        </button>
+        <button onclick="switchTab('overview')" id="nav-btn-overview" class="nav-tab-btn px-3.5 py-2 rounded-lg flex items-center gap-2 whitespace-nowrap">
           <i data-lucide="layout-grid" class="w-4 h-4"></i>
-          <span>经营总览 (实时KPI)</span>
+          <span>图表总览</span>
         </button>
         <button onclick="switchTab('expenses')" id="nav-btn-expenses" class="nav-tab-btn px-3.5 py-2 rounded-lg flex items-center gap-2 whitespace-nowrap">
           <i data-lucide="receipt" class="w-4 h-4 text-rose-500"></i>
-          <span>运营杂支台账 (可编辑)</span>
+          <span>开销与报销</span>
           <span id="nav-badge-expenses" class="text-[10px] px-1.5 py-0.2 rounded-full mono font-bold" style="background: rgba(244,63,94,0.15); color: var(--accent-rose);">6</span>
         </button>
         <button onclick="switchTab('revenue')" id="nav-btn-revenue" class="nav-tab-btn px-3.5 py-2 rounded-lg flex items-center gap-2 whitespace-nowrap">
           <i data-lucide="banknote" class="w-4 h-4 text-emerald-500"></i>
-          <span>每日营收实收 (可编辑)</span>
+          <span>每日营收</span>
           <span id="nav-badge-revenue" class="text-[10px] px-1.5 py-0.2 rounded-full mono font-bold" style="background: rgba(16,185,129,0.15); color: var(--accent-emerald);">5</span>
         </button>
         <button onclick="switchTab('suppliers')" id="nav-btn-suppliers" class="nav-tab-btn px-3.5 py-2 rounded-lg flex items-center gap-2 whitespace-nowrap">
           <i data-lucide="truck" class="w-4 h-4 text-amber-500"></i>
-          <span>供应商进货对账</span>
+          <span>进货与欠款</span>
           <span id="nav-badge-suppliers" class="text-[10px] px-1.5 py-0.2 rounded-full mono font-bold" style="background: rgba(245,158,11,0.15); color: var(--accent-amber);">54</span>
         </button>
-
         <button onclick="switchTab('material-costs')" id="nav-btn-material-costs" class="nav-tab-btn px-3.5 py-2 rounded-lg flex items-center gap-2 whitespace-nowrap">
           <i data-lucide="scale" class="w-4 h-4 text-emerald-500"></i>
-          <span>材料成本价 (预警)</span>
+          <span>原料成本预警</span>
           <span id="nav-badge-material-costs" class="text-[10px] px-1.5 py-0.2 rounded-full mono font-bold" style="background: rgba(16,185,129,0.15); color: var(--accent-emerald);">62</span>
         </button>
         <button onclick="switchTab('delivery')" id="nav-btn-delivery" class="nav-tab-btn px-3.5 py-2 rounded-lg flex items-center gap-2 whitespace-nowrap">
           <i data-lucide="bike" class="w-4 h-4 text-sky-500"></i>
-          <span>外卖扣点审计</span>
+          <span>外卖扣点</span>
           <span id="nav-badge-delivery" class="text-[10px] px-1.5 py-0.2 rounded-full mono font-bold" style="background: rgba(56,189,248,0.15); color: var(--accent-sky);">3</span>
         </button>
         <button onclick="switchTab('dishes')" id="nav-btn-dishes" class="nav-tab-btn px-3.5 py-2 rounded-lg flex items-center gap-2 whitespace-nowrap">
           <i data-lucide="flame" class="w-4 h-4"></i>
-          <span>菜品销售榜</span>
+          <span>菜品销售</span>
           <span id="nav-badge-dishes" class="text-[10px] px-1.5 py-0.2 rounded-full mono font-bold bg-amber-500/15 text-amber-500">79款</span>
         </button>
         <button onclick="switchTab('pnl')" id="nav-btn-pnl" class="nav-tab-btn px-3.5 py-2 rounded-lg flex items-center gap-2 whitespace-nowrap">
           <i data-lucide="file-text" class="w-4 h-4 text-emerald-500"></i>
-          <span>损益表 (P&L) 导出打印</span>
+          <span>损益表 P&L</span>
         </button>
-                <button onclick="switchTab('menu-manager')" id="nav-btn-menu-manager" class="nav-tab-btn px-3.5 py-2 rounded-lg flex items-center gap-2 whitespace-nowrap">
+        <button onclick="switchTab('menu-manager')" id="nav-btn-menu-manager" class="nav-tab-btn px-3.5 py-2 rounded-lg flex items-center gap-2 whitespace-nowrap">
           <i data-lucide="edit-3" class="w-4 h-4 text-emerald-500"></i>
-          <span>在线点餐菜单管理 (Sync GitHub)</span>
+          <span>菜单管理</span>
           <span class="text-[10px] px-1.5 py-0.2 rounded-full font-bold bg-emerald-500/20 text-emerald-500">Live</span>
         </button>
         <button onclick="switchTab('settings')" id="nav-btn-settings" class="nav-tab-btn px-3.5 py-2 rounded-lg flex items-center gap-2 whitespace-nowrap">
           <i data-lucide="settings" class="w-4 h-4 text-cyan-500"></i>
-          <span>Google Sheet 设置</span>
+          <span>同步设置</span>
         </button>
       </div>
     </div>
@@ -225,9 +203,123 @@
   <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex-1 w-full space-y-6">
 
     <!-- ============================================================ -->
+    <!-- HOME HUB: 极简分类大厅（参考 Render admin 卡片风格） -->
+    <div id="tab-content-home" class="space-y-6 max-w-5xl mx-auto py-2">
+
+      <!-- 顶部 3 个核心指标卡片 -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div class="fin-card p-5 rounded-2xl">
+          <div class="flex items-center justify-between text-xs font-semibold mb-1.5" style="color: var(--text-muted);">
+            <span>待付供应商欠款</span>
+            <span class="w-8 h-8 rounded-lg bg-rose-500/10 text-rose-500 flex items-center justify-center text-base">⏳</span>
+          </div>
+          <div class="text-2xl font-black mono" style="color: var(--accent-rose);" id="hub-kpi-unpaid">RM 0.00</div>
+        </div>
+
+        <div class="fin-card p-5 rounded-2xl">
+          <div class="flex items-center justify-between text-xs font-semibold mb-1.5" style="color: var(--text-muted);">
+            <span>当前进货账单</span>
+            <span class="w-8 h-8 rounded-lg bg-amber-500/10 text-amber-500 flex items-center justify-center text-base">🧾</span>
+          </div>
+          <div class="text-2xl font-black mono text-current" id="hub-kpi-supp-count">0 笔</div>
+        </div>
+
+        <div class="fin-card p-5 rounded-2xl">
+          <div class="flex items-center justify-between text-xs font-semibold mb-1.5" style="color: var(--text-muted);">
+            <span>当前开销与报销</span>
+            <span class="w-8 h-8 rounded-lg bg-indigo-500/10 text-indigo-500 flex items-center justify-center text-base">💸</span>
+          </div>
+          <div class="text-2xl font-black mono text-current" id="hub-kpi-exp-total">RM 0.00</div>
+        </div>
+      </div>
+
+      <!-- 4 大分类卡片（清晰分区 + 一键直达子项） -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+
+        <!-- 分类 1: 收入与外卖 -->
+        <div class="fin-card p-5 rounded-2xl flex flex-col gap-4">
+          <button type="button" onclick="openHubGroup('income')" class="flex items-center justify-between text-left group">
+            <div class="flex items-center gap-3.5">
+              <span class="w-12 h-12 rounded-xl bg-emerald-500/12 border border-emerald-500/20 flex items-center justify-center text-2xl shrink-0">💰</span>
+              <div>
+                <div class="text-base font-bold text-current group-hover:text-emerald-600 transition">收入与外卖</div>
+                <div class="text-xs mt-0.5" style="color: var(--text-muted);">每天卖多少 · 外卖被扣多少</div>
+              </div>
+            </div>
+            <i data-lucide="chevron-right" class="w-5 h-5" style="color: var(--text-muted);"></i>
+          </button>
+          <div class="flex flex-wrap gap-2 pt-3 border-t" style="border-color: var(--border-subtle);">
+            <button type="button" onclick="switchTab('revenue')" class="text-xs px-3 py-1.5 rounded-lg font-medium border hover:border-emerald-500 hover:text-emerald-600 transition" style="background-color: var(--bg-card-subtle); border-color: var(--border-subtle); color: var(--text-secondary);">💵 每日营收</button>
+            <button type="button" onclick="switchTab('delivery')" class="text-xs px-3 py-1.5 rounded-lg font-medium border hover:border-emerald-500 hover:text-emerald-600 transition" style="background-color: var(--bg-card-subtle); border-color: var(--border-subtle); color: var(--text-secondary);">🛵 外卖扣点</button>
+            <button type="button" onclick="switchTab('dishes')" class="text-xs px-3 py-1.5 rounded-lg font-medium border hover:border-emerald-500 hover:text-emerald-600 transition" style="background-color: var(--bg-card-subtle); border-color: var(--border-subtle); color: var(--text-secondary);">🔥 菜品销售</button>
+          </div>
+        </div>
+
+        <!-- 分类 2: 买货与欠款 -->
+        <div class="fin-card p-5 rounded-2xl flex flex-col gap-4">
+          <button type="button" onclick="openHubGroup('purchase')" class="flex items-center justify-between text-left group">
+            <div class="flex items-center gap-3.5">
+              <span class="w-12 h-12 rounded-xl bg-amber-500/12 border border-amber-500/20 flex items-center justify-center text-2xl shrink-0">🛒</span>
+              <div>
+                <div class="text-base font-bold text-current group-hover:text-amber-600 transition">买货与欠款</div>
+                <div class="text-xs mt-0.5" style="color: var(--text-muted);">哪张没还 · 几张一起转账勾销</div>
+              </div>
+            </div>
+            <i data-lucide="chevron-right" class="w-5 h-5" style="color: var(--text-muted);"></i>
+          </button>
+          <div class="flex flex-wrap gap-2 pt-3 border-t" style="border-color: var(--border-subtle);">
+            <button type="button" onclick="switchTab('suppliers'); openSupplierView('invoices','未付款');" class="text-xs px-3 py-1.5 rounded-lg font-medium border hover:border-amber-500 hover:text-amber-600 transition" style="background-color: var(--bg-card-subtle); border-color: var(--border-subtle); color: var(--text-secondary);">⏳ 待付/挂账</button>
+            <button type="button" onclick="switchTab('suppliers'); openBatchPaymentModal();" class="text-xs px-3 py-1.5 rounded-lg font-medium border hover:border-amber-500 hover:text-amber-600 transition" style="background-color: var(--bg-card-subtle); border-color: var(--border-subtle); color: var(--text-secondary);">💳 合并还款</button>
+            <button type="button" onclick="switchTab('suppliers'); openSupplierView('invoices','ALL');" class="text-xs px-3 py-1.5 rounded-lg font-medium border hover:border-amber-500 hover:text-amber-600 transition" style="background-color: var(--bg-card-subtle); border-color: var(--border-subtle); color: var(--text-secondary);">🧾 全部进货单</button>
+            <button type="button" onclick="switchTab('material-costs')" class="text-xs px-3 py-1.5 rounded-lg font-medium border hover:border-amber-500 hover:text-amber-600 transition" style="background-color: var(--bg-card-subtle); border-color: var(--border-subtle); color: var(--text-secondary);">📦 原料预警</button>
+          </div>
+        </div>
+
+        <!-- 分类 3: 开销与报销 -->
+        <div class="fin-card p-5 rounded-2xl flex flex-col gap-4">
+          <button type="button" onclick="openHubGroup('expense')" class="flex items-center justify-between text-left group">
+            <div class="flex items-center gap-3.5">
+              <span class="w-12 h-12 rounded-xl bg-rose-500/12 border border-rose-500/20 flex items-center justify-center text-2xl shrink-0">🧾</span>
+              <div>
+                <div class="text-base font-bold text-current group-hover:text-rose-600 transition">开销与报销</div>
+                <div class="text-xs mt-0.5" style="color: var(--text-muted);">租金水电 · 打油 · 员工伙食 · 应酬</div>
+              </div>
+            </div>
+            <i data-lucide="chevron-right" class="w-5 h-5" style="color: var(--text-muted);"></i>
+          </button>
+          <div class="flex flex-wrap gap-2 pt-3 border-t" style="border-color: var(--border-subtle);">
+            <button type="button" onclick="switchTab('expenses')" class="text-xs px-3 py-1.5 rounded-lg font-medium border hover:border-rose-500 hover:text-rose-600 transition" style="background-color: var(--bg-card-subtle); border-color: var(--border-subtle); color: var(--text-secondary);">📋 查看全部明细</button>
+            <button type="button" onclick="openAddExpenseModal()" class="text-xs px-3 py-1.5 rounded-lg font-medium border hover:border-rose-500 hover:text-rose-600 transition" style="background-color: var(--bg-card-subtle); border-color: var(--border-subtle); color: var(--text-secondary);">＋ 记一笔报销</button>
+          </div>
+        </div>
+
+        <!-- 分类 4: 报表与设置 -->
+        <div class="fin-card p-5 rounded-2xl flex flex-col gap-4">
+          <button type="button" onclick="openHubGroup('report')" class="flex items-center justify-between text-left group">
+            <div class="flex items-center gap-3.5">
+              <span class="w-12 h-12 rounded-xl bg-indigo-500/12 border border-indigo-500/20 flex items-center justify-center text-2xl shrink-0">📊</span>
+              <div>
+                <div class="text-base font-bold text-current group-hover:text-indigo-600 transition">报表与设置</div>
+                <div class="text-xs mt-0.5" style="color: var(--text-muted);">打印报税表 · 图表 · 菜单 · 同步</div>
+              </div>
+            </div>
+            <i data-lucide="chevron-right" class="w-5 h-5" style="color: var(--text-muted);"></i>
+          </button>
+          <div class="flex flex-wrap gap-2 pt-3 border-t" style="border-color: var(--border-subtle);">
+            <button type="button" onclick="switchTab('pnl')" class="text-xs px-3 py-1.5 rounded-lg font-medium border hover:border-indigo-500 hover:text-indigo-600 transition" style="background-color: var(--bg-card-subtle); border-color: var(--border-subtle); color: var(--text-secondary);">📄 损益表 P&L</button>
+            <button type="button" onclick="switchTab('overview')" class="text-xs px-3 py-1.5 rounded-lg font-medium border hover:border-indigo-500 hover:text-indigo-600 transition" style="background-color: var(--bg-card-subtle); border-color: var(--border-subtle); color: var(--text-secondary);">📈 图表总览</button>
+            <button type="button" onclick="switchTab('menu-manager')" class="text-xs px-3 py-1.5 rounded-lg font-medium border hover:border-indigo-500 hover:text-indigo-600 transition" style="background-color: var(--bg-card-subtle); border-color: var(--border-subtle); color: var(--text-secondary);">🍜 菜单管理</button>
+            <button type="button" onclick="switchTab('settings')" class="text-xs px-3 py-1.5 rounded-lg font-medium border hover:border-indigo-500 hover:text-indigo-600 transition" style="background-color: var(--bg-card-subtle); border-color: var(--border-subtle); color: var(--text-secondary);">⚙️ 同步设置</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ============================================================ -->
     <!-- TAB 1: 经营总览 (OVERVIEW) -->
     <!-- ============================================================ -->
-    <div id="tab-content-overview" class="space-y-6">
+    <div id="tab-content-overview" class="hidden space-y-6">
       
       <!-- 头部状态栏：区分真实记账与预估模型 -->
       <div class="fin-card rounded-2xl p-4 sm:p-5 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
@@ -554,6 +646,10 @@
               <option value="新饮品原料采购">新饮品原料采购 (PDD)</option>
               <option value="食材与辅料采购">食材与辅料采购 (PDD)</option>
               <option value="营销推广与广告费">营销推广与定制物料</option>
+              <option value="打油/停车/Toll（生意用车）">打油/停车/Toll（生意用车）</option>
+              <option value="员工伙食">员工伙食</option>
+              <option value="员工餐与福利（Staff Welfare）">员工餐与福利（Staff Welfare）</option>
+              <option value="业务应酬餐费（Entertainment）">业务应酬餐费（Entertainment）</option>
             </select>
           </div>
         </div>
@@ -659,59 +755,133 @@
     </div>
 
     <!-- ============================================================ -->
-    <!-- TAB 4: 供应商进货对账 (SUPPLIERS) -->
+    <!-- TAB 4: 供应商进货对账 (SUPPLIERS · 极简分类下钻视图) -->
     <!-- ============================================================ -->
-    <div id="tab-content-suppliers" class="hidden space-y-6">
-      
-      <div class="fin-card rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-        <div>
-          <h2 class="text-base sm:text-lg font-bold text-current flex items-center gap-2">
-            <i data-lucide="truck" class="w-5 h-5 text-amber-500"></i>
-            <span>供应商账单与应付账款对账</span>
-          </h2>
-          <p class="text-xs mt-0.5" style="color: var(--text-muted);">
-            生鲜肉类、螺蛳粉干米粉、酸笋原产地调料与外卖包装发票
-          </p>
+    <div id="tab-content-suppliers" class="hidden space-y-5">
+
+      <!-- 极简顶栏 -->
+      <div class="fin-card rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <button type="button" id="supp-back-btn" onclick="openSupplierView('home')" class="hidden text-xs px-3 py-1.5 rounded-xl border font-semibold items-center gap-1 hover:bg-slate-500/10 transition" style="border-color: var(--border-subtle); color: var(--text-primary);">
+            <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
+            <span>返回</span>
+          </button>
+          <div>
+            <h2 class="text-base sm:text-lg font-bold text-current flex items-center gap-2">
+              <i data-lucide="truck" class="w-5 h-5 text-amber-500"></i>
+              <span id="supp-view-title">进货与欠款</span>
+            </h2>
+          </div>
         </div>
 
-        <button onclick="openAddSupplierModal()" class="text-xs px-3.5 py-2 rounded-xl bg-amber-600 hover:bg-amber-500 text-white font-semibold shadow-md shadow-amber-600/30 flex items-center gap-1.5 transition">
-          <i data-lucide="plus" class="w-4 h-4"></i>
-          <span>新增进货账单</span>
-        </button>
-      </div>
-
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div class="fin-card p-4 rounded-2xl">
-          <div class="text-xs" style="color: var(--text-muted);">供应商账单总额</div>
-          <div class="text-2xl font-black mono mt-1 text-current" id="supp-sum-total">RM 0.00</div>
-          <div class="text-xs mt-1" style="color: var(--text-muted);">累计进货对账单</div>
-        </div>
-        <div class="fin-card p-4 rounded-2xl">
-          <div class="text-xs" style="color: var(--text-muted);">未付款 (待付应付款项)</div>
-          <div class="text-2xl font-black mono mt-1" style="color: var(--accent-rose);" id="supp-sum-unpaid">RM 0.00</div>
-          <div class="text-xs mt-1 font-semibold" style="color: var(--accent-rose);">⚠️ 需按期核销结款</div>
-        </div>
-        <div class="fin-card p-4 rounded-2xl">
-          <div class="text-xs" style="color: var(--text-muted);">已结清 (已核销款项)</div>
-          <div class="text-2xl font-black mono mt-1 text-emerald-600 dark:text-emerald-400" id="supp-sum-paid">RM 0.00</div>
-          <div class="text-xs mt-1" style="color: var(--accent-emerald);">已附正式核销收据</div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button onclick="openBatchPaymentModal()" class="text-xs px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold shadow-sm flex items-center gap-1.5 transition">
+            <i data-lucide="layers" class="w-4 h-4"></i>
+            <span>合并还款</span>
+          </button>
+          <button onclick="openAddSupplierModal()" class="text-xs px-3.5 py-2 rounded-xl bg-amber-600 hover:bg-amber-500 text-white font-semibold shadow-sm flex items-center gap-1.5 transition">
+            <i data-lucide="plus" class="w-4 h-4"></i>
+            <span>记进货</span>
+          </button>
         </div>
       </div>
 
-      <div class="fin-card rounded-2xl p-5">
+      <!-- LEVEL 1: 极简首页（3 个大数字 + 4 个分类入口） -->
+      <div id="supp-view-home" class="space-y-5">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div class="fin-card p-5 rounded-2xl">
+            <div class="text-xs" style="color: var(--text-muted);">总进货</div>
+            <div class="text-2xl font-black mono mt-1 text-current" id="supp-sum-total">RM 0.00</div>
+          </div>
+          <div class="fin-card p-5 rounded-2xl">
+            <div class="text-xs" style="color: var(--text-muted);">待付欠款</div>
+            <div class="text-2xl font-black mono mt-1" style="color: var(--accent-rose);" id="supp-sum-unpaid">RM 0.00</div>
+          </div>
+          <div class="fin-card p-5 rounded-2xl">
+            <div class="text-xs" style="color: var(--text-muted);">已结清</div>
+            <div class="text-2xl font-black mono mt-1 text-emerald-600 dark:text-emerald-400" id="supp-sum-paid">RM 0.00</div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <button type="button" onclick="openSupplierView('invoices', '未付款')" class="fin-card fin-card-hover p-5 rounded-2xl text-left flex items-center justify-between gap-3">
+            <div>
+              <div class="text-sm font-bold text-current flex items-center gap-2">⏳ 待付 / 挂账</div>
+              <div class="text-xs mt-1" style="color: var(--text-muted);" id="supp-hub-unpaid-sub">查看还没还清的单</div>
+            </div>
+            <i data-lucide="chevron-right" class="w-5 h-5 shrink-0" style="color: var(--text-muted);"></i>
+          </button>
+
+          <button type="button" onclick="openSupplierView('invoices', 'ALL')" class="fin-card fin-card-hover p-5 rounded-2xl text-left flex items-center justify-between gap-3">
+            <div>
+              <div class="text-sm font-bold text-current flex items-center gap-2">🧾 全部进货单</div>
+              <div class="text-xs mt-1" style="color: var(--text-muted);" id="supp-hub-all-sub">共 0 张发票</div>
+            </div>
+            <i data-lucide="chevron-right" class="w-5 h-5 shrink-0" style="color: var(--text-muted);"></i>
+          </button>
+
+          <button type="button" onclick="openSupplierView('batches')" class="fin-card fin-card-hover p-5 rounded-2xl text-left flex items-center justify-between gap-3">
+            <div>
+              <div class="text-sm font-bold text-current flex items-center gap-2">💳 还款批次</div>
+              <div class="text-xs mt-1" style="color: var(--text-muted);" id="supp-hub-batch-sub">0 笔合并转账</div>
+            </div>
+            <i data-lucide="chevron-right" class="w-5 h-5 shrink-0" style="color: var(--text-muted);"></i>
+          </button>
+
+          <button type="button" onclick="openSupplierView('by-supplier')" class="fin-card fin-card-hover p-5 rounded-2xl text-left flex items-center justify-between gap-3">
+            <div>
+              <div class="text-sm font-bold text-current flex items-center gap-2">🏢 按供应商看欠款</div>
+              <div class="text-xs mt-1" style="color: var(--text-muted);" id="supp-hub-vendor-sub">0 家供应商</div>
+            </div>
+            <i data-lucide="chevron-right" class="w-5 h-5 shrink-0" style="color: var(--text-muted);"></i>
+          </button>
+
+          <button type="button" onclick="openSupplierView('ingredients')" class="fin-card fin-card-hover p-5 rounded-2xl text-left flex items-center justify-between gap-3">
+            <div>
+              <div class="text-sm font-bold text-current flex items-center gap-2">📦 原料单价库</div>
+              <div class="text-xs mt-1" style="color: var(--text-muted);">62 种常用食材进价</div>
+            </div>
+            <i data-lucide="chevron-right" class="w-5 h-5 shrink-0" style="color: var(--text-muted);"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- LEVEL 2A: 按供应商汇总欠款 -->
+      <div id="supp-view-by-supplier" class="hidden fin-card rounded-2xl p-5">
+        <div class="flex items-center justify-between gap-2 mb-4">
+          <span class="text-xs font-semibold" style="color: var(--text-muted);">点任一供应商查看该家的进货单</span>
+          <button type="button" onclick="setSupplierFilter('ALL','ALL'); openSupplierView('invoices','ALL');" class="text-[11px] px-2.5 py-1 rounded-lg border font-medium transition" style="border-color: var(--border-subtle); color: var(--text-secondary);">看全部单据</button>
+        </div>
+        <div id="supplier-summary-cards" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">
+        </div>
+      </div>
+
+      <!-- LEVEL 2B: 进货单明细 -->
+      <div id="supp-view-invoices" class="hidden fin-card rounded-2xl p-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button type="button" onclick="setSupplierStatusFilter('ALL')" data-supp-status-btn="ALL" class="supp-status-btn text-xs px-3 py-1.5 rounded-lg font-semibold border bg-amber-500/15 text-amber-600 dark:text-amber-400 border-amber-500/40">全部</button>
+            <button type="button" onclick="setSupplierStatusFilter('未付款')" data-supp-status-btn="未付款" class="supp-status-btn text-xs px-3 py-1.5 rounded-lg font-semibold border" style="border-color: var(--border-subtle); color: var(--text-secondary);">⏳ 未付款</button>
+            <button type="button" onclick="setSupplierStatusFilter('部分付款')" data-supp-status-btn="部分付款" class="supp-status-btn text-xs px-3 py-1.5 rounded-lg font-semibold border" style="border-color: var(--border-subtle); color: var(--text-secondary);">🌓 部分付款</button>
+            <button type="button" onclick="setSupplierStatusFilter('已结清')" data-supp-status-btn="已结清" class="supp-status-btn text-xs px-3 py-1.5 rounded-lg font-semibold border" style="border-color: var(--border-subtle); color: var(--text-secondary);">✅ 已结清</button>
+            <button type="button" id="supp-clear-vendor-btn" onclick="setSupplierFilter('ALL')" class="hidden text-xs px-2.5 py-1.5 rounded-lg border border-amber-500/40 text-amber-600 dark:text-amber-400 font-semibold"></button>
+          </div>
+          <input type="text" id="filter-supplier-keyword" oninput="renderSuppliersTable()" placeholder="搜供应商 / 单号 / 批号..." class="text-xs border rounded-xl px-3 py-2 w-full sm:w-56 focus:outline-none focus:ring-1 focus:ring-amber-500" style="background-color: var(--bg-card-subtle); border-color: var(--border-subtle); color: var(--text-primary);">
+        </div>
         <div class="overflow-x-auto">
           <table class="w-full text-left text-xs sm:text-sm">
             <thead class="uppercase text-[11px] tracking-wider border-b" style="background-color: var(--bg-card-subtle); border-color: var(--border-subtle); color: var(--text-muted);">
               <tr>
-                <th class="py-3 px-4">进货日期</th>
-                <th class="py-3 px-4">供应商名称</th>
-                <th class="py-3 px-4">供货类别</th>
-                <th class="py-3 px-4">发票/DO单号</th>
-                <th class="py-3 px-4 font-bold" style="color: var(--accent-amber);">账单金额 (RM)</th>
-                <th class="py-3 px-4">付款状态</th>
-                <th class="py-3 px-4">核销收据号</th>
-                <th class="py-3 px-4">主要货物备注</th>
-                <th class="py-3 px-4 text-right">操作</th>
+                <th class="py-3 px-3">日期</th>
+                <th class="py-3 px-3">供应商</th>
+                <th class="py-3 px-3">类别</th>
+                <th class="py-3 px-3">单号</th>
+                <th class="py-3 px-3 font-bold" style="color: var(--accent-amber);">总额</th>
+                <th class="py-3 px-3">已付 / 未付</th>
+                <th class="py-3 px-3">状态</th>
+                <th class="py-3 px-3">批号 / 原件</th>
+                <th class="py-3 px-3">货物</th>
+                <th class="py-3 px-3 text-right">操作</th>
               </tr>
             </thead>
             <tbody id="tbody-suppliers" class="divide-y" style="border-color: var(--border-subtle);">
@@ -720,35 +890,51 @@
         </div>
       </div>
 
-      <!-- 核心原料来货成本与单价追踪库卡片 -->
-      <div class="fin-card rounded-2xl p-4 sm:p-5">
-        <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-4 border-b" style="border-color: var(--border-subtle);">
-          <div>
-            <h3 class="text-base font-bold text-current flex items-center gap-2">
-              <i data-lucide="package-search" class="w-5 h-5 text-amber-500"></i>
-              <span>📦 核心食材与辅料来货单价追踪库 (Perniagaan Huei hong 62种物料实际进价)</span>
-            </h3>
-            <p class="text-xs mt-0.5" style="color: var(--text-muted);">
-              生鲜肉类、大骨、五花肉、香肠、生姜、胡椒粉、鸡粉等 62 种核心原料的进货单价、累计用量与价格走势
-            </p>
-          </div>
-          <div class="flex items-center gap-2 w-full sm:w-auto">
-            <input type="text" id="filter-ingredient-input" oninput="onIngredientFilter()" placeholder="搜索原料名称或物料编码..." class="text-xs border rounded-xl px-3.5 py-2 w-full sm:w-64 focus:outline-none focus:ring-1 focus:ring-amber-500" style="background-color: var(--bg-card-subtle); border-color: var(--border-subtle); color: var(--text-primary);">
-          </div>
+      <!-- LEVEL 2C: 还款批次记录 -->
+      <div id="supp-view-batches" class="hidden fin-card rounded-2xl p-5">
+        <div class="flex items-center justify-between gap-2 pb-3 mb-3 border-b" style="border-color: var(--border-subtle);">
+          <span class="text-xs" style="color: var(--text-muted);">每次合并转账对应一个 PAY- 批号，实体夹把转账单放最上面</span>
+          <span id="batch-payments-count-pill" class="text-xs px-2.5 py-0.5 rounded-full mono font-semibold" style="background-color: var(--bg-card-subtle); color: var(--text-muted);">0 笔</span>
         </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs sm:text-sm">
+            <thead class="uppercase text-[11px] tracking-wider border-b" style="background-color: var(--bg-card-subtle); border-color: var(--border-subtle); color: var(--text-muted);">
+              <tr>
+                <th class="py-2.5 px-3">批号</th>
+                <th class="py-2.5 px-3">日期</th>
+                <th class="py-2.5 px-3">供应商</th>
+                <th class="py-2.5 px-3">金额</th>
+                <th class="py-2.5 px-3">账户</th>
+                <th class="py-2.5 px-3">Ref No</th>
+                <th class="py-2.5 px-3">核销发票</th>
+                <th class="py-2.5 px-3">原件</th>
+                <th class="py-2.5 px-3 text-right">操作</th>
+              </tr>
+            </thead>
+            <tbody id="tbody-batch-payments" class="divide-y" style="border-color: var(--border-subtle);">
+            </tbody>
+          </table>
+        </div>
+      </div>
 
-        <div class="overflow-x-auto mt-4 max-h-[500px] overflow-y-auto">
+      <!-- LEVEL 2D: 原料单价库 -->
+      <div id="supp-view-ingredients" class="hidden fin-card rounded-2xl p-4 sm:p-5">
+        <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 pb-4 border-b" style="border-color: var(--border-subtle);">
+          <div class="text-xs" style="color: var(--text-muted);">Perniagaan Huei hong 62 种常用物料进价参考</div>
+          <input type="text" id="filter-ingredient-input" oninput="onIngredientFilter()" placeholder="搜索原料名称或编码..." class="text-xs border rounded-xl px-3.5 py-2 w-full sm:w-56 focus:outline-none focus:ring-1 focus:ring-amber-500" style="background-color: var(--bg-card-subtle); border-color: var(--border-subtle); color: var(--text-primary);">
+        </div>
+        <div class="overflow-x-auto mt-4 max-h-[520px] overflow-y-auto">
           <table class="w-full text-left text-xs sm:text-sm">
             <thead class="sticky top-0 z-10 backdrop-blur-md uppercase text-[11px] tracking-wider border-b" style="background-color: var(--bg-header); border-color: var(--border-subtle); color: var(--text-muted);">
               <tr>
-                <th class="py-3 px-4">物料编码</th>
-                <th class="py-3 px-4 font-bold text-current">原料名称与规格</th>
-                <th class="py-3 px-4">物料分类</th>
-                <th class="py-3 px-4">单位</th>
-                <th class="py-3 px-4 font-bold text-amber-600 dark:text-amber-400">来货单价 (RM/单位)</th>
-                <th class="py-3 px-4 mono font-semibold">1-9月累计进货总量</th>
-                <th class="py-3 px-4 mono font-bold text-current">累计采购总额 (RM)</th>
-                <th class="py-3 px-4">价格走势与主要用途</th>
+                <th class="py-3 px-3">编码</th>
+                <th class="py-3 px-3 font-bold text-current">原料名称</th>
+                <th class="py-3 px-3">分类</th>
+                <th class="py-3 px-3">单位</th>
+                <th class="py-3 px-3 font-bold text-amber-600 dark:text-amber-400">单价</th>
+                <th class="py-3 px-3 mono">累计数量</th>
+                <th class="py-3 px-3 mono font-bold text-current">累计金额</th>
+                <th class="py-3 px-3">备注</th>
               </tr>
             </thead>
             <tbody id="tbody-ingredients" class="divide-y" style="border-color: var(--border-subtle);">
@@ -1181,9 +1367,6 @@
           </table>
         </div>
       </div>
-
-    </div>
-
 
     </div>
 
@@ -1634,6 +1817,10 @@ function doPost(e) {
               <option value="新饮品原料采购">新饮品原料采购 (PDD/淘宝)</option>
               <option value="食材与辅料采购">食材与辅料采购 (PDD/淘宝)</option>
               <option value="营销推广与广告费">营销推广与定制物料</option>
+              <option value="打油/停车/Toll（生意用车）">打油/停车/Toll（生意用车）</option>
+              <option value="员工伙食">员工伙食</option>
+              <option value="员工餐与福利（Staff Welfare）">员工餐与福利（Staff Welfare）</option>
+              <option value="业务应酬餐费（Entertainment）">业务应酬餐费（Entertainment）</option>
             </select>
           </div>
         </div>
@@ -1915,10 +2102,22 @@ function doPost(e) {
           </div>
           <div>
             <label class="block font-semibold mb-1" style="color: var(--text-secondary);">付款状态</label>
-            <select id="inp-supp-status" required class="border rounded-xl px-3 py-2 w-full focus:outline-none focus:ring-1 focus:ring-amber-500 font-semibold" style="background-color: var(--bg-card-subtle); border-color: var(--border-subtle); color: var(--text-primary);">
+            <select id="inp-supp-status" required onchange="onSupplierStatusChange()" class="border rounded-xl px-3 py-2 w-full focus:outline-none focus:ring-1 focus:ring-amber-500 font-semibold" style="background-color: var(--bg-card-subtle); border-color: var(--border-subtle); color: var(--text-primary);">
               <option value="已结清">✅ 已结清 (Paid)</option>
+              <option value="部分付款">🌓 部分付款 (Partial)</option>
               <option value="未付款" selected>⏳ 未付款 (Unpaid / 挂账)</option>
             </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block font-semibold mb-1" style="color: var(--text-secondary);">已付金额 (RM，部分付款时填写)</label>
+            <input type="number" step="0.01" min="0" id="inp-supp-paid" placeholder="0.00" class="border rounded-xl px-3 py-2 w-full focus:outline-none focus:ring-1 focus:ring-emerald-500 mono" style="background-color: var(--bg-card-subtle); border-color: var(--border-subtle); color: var(--text-primary);">
+          </div>
+          <div>
+            <label class="block font-semibold mb-1" style="color: var(--text-secondary);">Google Drive 原件链接 (选填)</label>
+            <input type="url" id="inp-supp-drive" placeholder="https://drive.google.com/..." class="border rounded-xl px-3 py-2 w-full focus:outline-none focus:ring-1 focus:ring-amber-500" style="background-color: var(--bg-card-subtle); border-color: var(--border-subtle); color: var(--text-primary);">
           </div>
         </div>
 
@@ -1949,6 +2148,75 @@ function doPost(e) {
     </div>
   </div>
 
+  <!-- 模态框: 合并还款 / 批量勾销 (BATCH PAYMENT) -->
+  <div id="modal-batch-payment" class="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm hidden flex items-center justify-center p-4">
+    <div class="fin-card rounded-2xl p-6 w-full max-w-2xl border shadow-2xl relative max-h-[90vh] flex flex-col">
+      <div class="flex items-center justify-between mb-4 pb-3 border-b" style="border-color: var(--border-subtle);">
+        <h3 class="text-base font-bold text-current flex items-center gap-2">
+          <i data-lucide="layers" class="w-5 h-5 text-emerald-500"></i>
+          <span>合并还款 / 批量勾销供应商发票</span>
+        </h3>
+        <button type="button" onclick="closeBatchPaymentModal()" class="text-slate-400 hover:text-current">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <form id="form-batch-payment" onsubmit="saveBatchPayment(event)" class="flex flex-col flex-1 overflow-hidden space-y-3 text-xs">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <label class="block font-semibold mb-1" style="color: var(--text-secondary);">转账日期</label>
+            <input type="date" id="bp-date" required class="border rounded-xl px-3 py-2 w-full focus:outline-none focus:ring-1 focus:ring-emerald-500" style="background-color: var(--bg-card-subtle); border-color: var(--border-subtle); color: var(--text-primary);">
+          </div>
+          <div>
+            <label class="block font-semibold mb-1" style="color: var(--text-secondary);">付款账户</label>
+            <select id="bp-account" required class="border rounded-xl px-3 py-2 w-full focus:outline-none focus:ring-1 focus:ring-emerald-500" style="background-color: var(--bg-card-subtle); border-color: var(--border-subtle); color: var(--text-primary);">
+              <option value="公司公账 Bank">公司公账 Bank</option>
+              <option value="现金 Petty Cash">现金 Petty Cash</option>
+              <option value="店主垫付">店主垫付</option>
+            </select>
+          </div>
+          <div>
+            <label class="block font-semibold mb-1" style="color: var(--text-secondary);">Bank Ref No</label>
+            <input type="text" id="bp-ref" placeholder="如: IBG-20270120-8899" class="border rounded-xl px-3 py-2 w-full focus:outline-none focus:ring-1 focus:ring-emerald-500 mono" style="background-color: var(--bg-card-subtle); border-color: var(--border-subtle); color: var(--text-primary);">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block font-semibold mb-1" style="color: var(--text-secondary);">筛选供应商（可选）</label>
+            <select id="bp-supplier-filter" onchange="renderBatchPaymentInvoiceList()" class="border rounded-xl px-3 py-2 w-full focus:outline-none focus:ring-1 focus:ring-emerald-500" style="background-color: var(--bg-card-subtle); border-color: var(--border-subtle); color: var(--text-primary);">
+              <option value="ALL">全部有欠款的供应商</option>
+            </select>
+          </div>
+          <div>
+            <label class="block font-semibold mb-1" style="color: var(--text-secondary);">转账截图 Google Drive 链接 (选填)</label>
+            <input type="url" id="bp-drive" placeholder="https://drive.google.com/..." class="border rounded-xl px-3 py-2 w-full focus:outline-none focus:ring-1 focus:ring-emerald-500" style="background-color: var(--bg-card-subtle); border-color: var(--border-subtle); color: var(--text-primary);">
+          </div>
+        </div>
+
+        <div>
+          <label class="block font-semibold mb-1" style="color: var(--text-secondary);">勾选本次一起还掉的发票（支持改写部分付款金额）</label>
+          <div id="bp-invoice-list" class="border rounded-xl max-h-56 overflow-y-auto divide-y" style="border-color: var(--border-subtle); background-color: var(--bg-card-subtle);">
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between px-3 py-2.5 rounded-xl border" style="border-color: var(--border-subtle); background-color: rgba(16,185,129,0.08);">
+          <span class="font-semibold text-current" id="bp-summary-count">已勾选 0 张单</span>
+          <span class="font-black mono text-sm text-emerald-600 dark:text-emerald-400" id="bp-summary-total">RM 0.00</span>
+        </div>
+
+        <div>
+          <input type="text" id="bp-notes" placeholder="备注（选填，例如：1月月结一起转账）" class="border rounded-xl px-3 py-2 w-full focus:outline-none focus:ring-1 focus:ring-emerald-500" style="background-color: var(--bg-card-subtle); border-color: var(--border-subtle); color: var(--text-primary);">
+        </div>
+
+        <div class="pt-2 flex items-center justify-end gap-2 border-t" style="border-color: var(--border-subtle);">
+          <button type="button" onclick="closeBatchPaymentModal()" class="px-3.5 py-2 rounded-xl border font-semibold transition" style="border-color: var(--border-subtle); color: var(--text-secondary);">取消</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold shadow-md shadow-emerald-600/30 transition">确认生成还款批次并勾销</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <!-- JAVASCRIPT LOGIC ENGINE -->
   <script>
     // 1. 数据常量
@@ -1965,6 +2233,9 @@ function doPost(e) {
     let customRevenueList = []; // 店主手动录入的线下团餐/非POS营收
     let dayNotesMap = {};      // 每日营业备忘字典 { '2026-09-01': '早晚班交接正常' }
     let suppliersList = [];
+    let batchPaymentsList = [];
+    let supplierStatusFilter = 'ALL';
+    let supplierNameFilter = 'ALL';
     let deliveryList = [];
     let activeMonth = "2026-12";
 
@@ -2009,6 +2280,7 @@ function doPost(e) {
       onMonthChange(activeMonth);
       renderAllViews();
       initCharts();
+      goHomeHub();
       lucide.createIcons();
 
       // 页面加载完成后，自动在后台静默发起一次 POS 实时同步（获取最新当天与本月数据，无需用户点击）
@@ -2020,7 +2292,7 @@ function doPost(e) {
 
     // 主题切换逻辑 (白天/暗夜)
     function initTheme() {
-      const savedTheme = localStorage.getItem('laiwan_finance_theme') || 'dark';
+      const savedTheme = localStorage.getItem('laiwan_finance_theme') || 'light';
       document.documentElement.setAttribute('data-theme', savedTheme);
       updateThemeIcons(savedTheme);
     }
@@ -2515,6 +2787,12 @@ function loadDataFromStorage() {
         suppliersList = DEFAULT_SUPPLIERS;
         saveSuppliersToStorage();
       }
+      // 4b. 合并还款批次记录
+      const localBP = localStorage.getItem('laiwan_batch_payments_v1');
+      if (localBP) {
+        try { batchPaymentsList = JSON.parse(localBP); } catch(e) { batchPaymentsList = []; }
+      }
+      if (!Array.isArray(batchPaymentsList)) batchPaymentsList = [];
 
       // 5. 外卖平台月结对账单 (支持记录每个月平台总额、抽佣、广告费与净到账)
       const localDelivery = localStorage.getItem('laiwan_finance_delivery_v29');
@@ -3037,6 +3315,25 @@ function saveExpensesToStorage() {
     function saveSuppliersToStorage() {
       localStorage.setItem('laiwan_finance_suppliers_v14', JSON.stringify(suppliersList));
     }
+
+    function saveBatchPaymentsToStorage() {
+      localStorage.setItem('laiwan_batch_payments_v1', JSON.stringify(batchPaymentsList));
+    }
+
+    function getSupplierAmounts(item) {
+      const amt = parseFloat(item.amount) || 0;
+      let paid = 0;
+      if (typeof item.paidAmount === 'number' && !isNaN(item.paidAmount)) {
+        paid = Math.min(Math.max(item.paidAmount, 0), amt);
+      } else if ((item.status || '').includes('已结清')) {
+        paid = amt;
+      }
+      const unpaid = Math.max(0, +(amt - paid).toFixed(2));
+      let status = '未付款';
+      if (paid >= amt - 0.009 && amt > 0) status = '已结清';
+      else if (paid > 0.009) status = '部分付款';
+      return { amount: amt, paid: +paid.toFixed(2), unpaid, status };
+    }
     function saveCustomRevToStorage() {
       localStorage.setItem('laiwan_finance_custom_rev_v2', JSON.stringify(customRevenueList));
     }
@@ -3055,6 +3352,7 @@ function saveExpensesToStorage() {
       renderDishesTable();
       renderPnLStatement();
       updateBadges();
+      if (typeof refreshHomeHubStats === 'function') refreshHomeHubStats();
       lucide.createIcons();
     }
 
@@ -3583,28 +3881,175 @@ function onMonthChange(val) {
       renderIngredientsTable(kw);
     }
 
+function setSupplierStatusFilter(status) {
+      supplierStatusFilter = status;
+      document.querySelectorAll('.supp-status-btn').forEach(btn => {
+        if (btn.getAttribute('data-supp-status-btn') === status) {
+          btn.className = 'supp-status-btn text-xs px-3 py-1.5 rounded-lg font-semibold border bg-amber-500/15 text-amber-600 dark:text-amber-400 border-amber-500/40';
+        } else {
+          btn.className = 'supp-status-btn text-xs px-3 py-1.5 rounded-lg font-semibold border';
+          btn.style.borderColor = 'var(--border-subtle)';
+          btn.style.color = 'var(--text-secondary)';
+        }
+      });
+      renderSuppliersTable();
+    }
+
+    function openSupplierView(view, statusFilter) {
+      const views = ['home', 'by-supplier', 'invoices', 'batches', 'ingredients'];
+      const titles = {
+        'home': '进货与欠款',
+        'by-supplier': '按供应商看欠款',
+        'invoices': '进货单明细',
+        'batches': '还款批次记录',
+        'ingredients': '原料单价库'
+      };
+      views.forEach(v => {
+        const el = document.getElementById(`supp-view-${v}`);
+        if (el) el.classList.toggle('hidden', v !== view);
+      });
+      const backBtn = document.getElementById('supp-back-btn');
+      if (backBtn) {
+        backBtn.classList.toggle('hidden', view === 'home');
+        backBtn.classList.toggle('flex', view !== 'home');
+      }
+      const titleEl = document.getElementById('supp-view-title');
+      if (titleEl) titleEl.innerText = titles[view] || '进货与欠款';
+      if (statusFilter) setSupplierStatusFilter(statusFilter);
+      if (typeof lucide !== 'undefined' && lucide.createIcons) lucide.createIcons();
+    }
+
+    function setSupplierFilter(name, status) {
+      supplierNameFilter = name || 'ALL';
+      const chip = document.getElementById('supp-clear-vendor-btn');
+      if (chip) {
+        if (supplierNameFilter !== 'ALL') {
+          chip.innerText = `${supplierNameFilter} ✕`;
+          chip.classList.remove('hidden');
+        } else {
+          chip.classList.add('hidden');
+        }
+      }
+      if (status) setSupplierStatusFilter(status);
+      else renderSuppliersTable();
+    }
+
+    function renderSupplierSummaryCards(allList) {
+      const box = document.getElementById('supplier-summary-cards');
+      if (!box) return;
+      const map = {};
+      allList.forEach(item => {
+        const key = item.supplier || '未命名供应商';
+        if (!map[key]) map[key] = { name: key, total: 0, paid: 0, unpaid: 0, unpaidCount: 0, count: 0 };
+        const st = getSupplierAmounts(item);
+        map[key].total += st.amount;
+        map[key].paid += st.paid;
+        map[key].unpaid += st.unpaid;
+        map[key].count += 1;
+        if (st.unpaid > 0.009) map[key].unpaidCount += 1;
+      });
+      const rows = Object.values(map).sort((a, b) => b.unpaid - a.unpaid || b.total - a.total);
+      if (rows.length === 0) {
+        box.innerHTML = `<div class="col-span-full text-center py-4" style="color: var(--text-muted);">当前筛选期间暂无供应商记录</div>`;
+        return;
+      }
+      box.innerHTML = rows.map(r => {
+        const active = supplierNameFilter === r.name;
+        return `
+          <button type="button" onclick="setSupplierFilter('${r.name.replace(/'/g, "\\'")}'); openSupplierView('invoices', 'ALL');" class="text-left p-3 rounded-xl border transition ${active ? 'ring-2 ring-amber-500 border-amber-500/60' : ''}" style="background-color: var(--bg-card-subtle); border-color: var(--border-subtle);">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-bold text-current truncate">${r.name}</span>
+              <span class="text-[10px] px-2 py-0.5 rounded-full font-bold ${r.unpaid > 0 ? 'bg-rose-500/15 text-rose-500' : 'bg-emerald-500/15 text-emerald-500'}">${r.unpaid > 0 ? `${r.unpaidCount}笔待付` : '已结清'}</span>
+            </div>
+            <div class="mt-2 flex items-center justify-between text-[11px]" style="color: var(--text-muted);">
+              <span>总进货 RM ${r.total.toFixed(2)}</span>
+              <span class="font-bold mono ${r.unpaid > 0 ? 'text-rose-500' : 'text-emerald-500'}">欠 RM ${r.unpaid.toFixed(2)}</span>
+            </div>
+          </button>`;
+      }).join('');
+    }
+
+    function renderBatchPaymentsTable() {
+      const tbody = document.getElementById('tbody-batch-payments');
+      const pill = document.getElementById('batch-payments-count-pill');
+      if (!tbody) return;
+      const list = batchPaymentsList.filter(p => activeMonth === 'ALL' || (p.date || '').startsWith(activeMonth));
+      if (pill) pill.innerText = `${list.length} 笔`;
+      if (list.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="9" class="py-6 text-center text-xs" style="color: var(--text-muted);">暂无合并还款批次记录。点击右上角【合并还款 / 批量勾销】即可一次转账核销多张发票。</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = list.map(p => {
+        const invText = (p.allocations || []).map(a => `${a.invNo}(RM ${parseFloat(a.applied).toFixed(2)})`).join('、') || '-';
+        const driveHtml = p.driveUrl
+          ? `<a href="${p.driveUrl}" target="_blank" rel="noopener" class="text-sky-500 hover:underline font-semibold">查看原件</a>`
+          : `<span style="color: var(--text-muted);">-</span>`;
+        return `
+          <tr class="transition hover:bg-slate-50 dark:hover:bg-slate-800/40 text-xs">
+            <td class="py-2.5 px-3 mono font-bold text-emerald-600 dark:text-emerald-400">${p.id}</td>
+            <td class="py-2.5 px-3 mono" style="color: var(--text-muted);">${p.date}</td>
+            <td class="py-2.5 px-3 font-semibold text-current">${p.supplier || '多供应商'}</td>
+            <td class="py-2.5 px-3 mono font-bold text-emerald-600 dark:text-emerald-400">RM ${parseFloat(p.totalAmount || 0).toFixed(2)}</td>
+            <td class="py-2.5 px-3">${p.account || '-'}</td>
+            <td class="py-2.5 px-3 mono" style="color: var(--text-muted);">${p.refNo || '-'}</td>
+            <td class="py-2.5 px-3 text-[11px]" style="color: var(--text-secondary);">${invText}</td>
+            <td class="py-2.5 px-3">${driveHtml}</td>
+            <td class="py-2.5 px-3 text-right">
+              <button type="button" onclick="deleteBatchPayment('${p.id}')" class="text-[11px] px-2 py-1 rounded-lg border border-rose-500/40 text-rose-500 hover:bg-rose-500/10 font-semibold transition">撤回</button>
+            </td>
+          </tr>`;
+      }).join('');
+    }
+
 function renderSuppliersTable() {
       const tbody = document.getElementById('tbody-suppliers');
+      if (!tbody) return;
       tbody.innerHTML = '';
       let total = 0, unpaid = 0, paid = 0;
 
-      const list = suppliersList.filter(s => activeMonth === 'ALL' || s.date.startsWith(activeMonth));
+      const baseList = suppliersList.filter(s => activeMonth === 'ALL' || s.date.startsWith(activeMonth));
+      baseList.forEach(item => {
+        const st = getSupplierAmounts(item);
+        total += st.amount;
+        paid += st.paid;
+        unpaid += st.unpaid;
+      });
+      renderSupplierSummaryCards(baseList);
+      renderBatchPaymentsTable();
+
+      const kw = (document.getElementById('filter-supplier-keyword')?.value || '').trim().toLowerCase();
+      const list = baseList.filter(item => {
+        const st = getSupplierAmounts(item);
+        if (supplierNameFilter !== 'ALL' && item.supplier !== supplierNameFilter) return false;
+        if (supplierStatusFilter !== 'ALL' && st.status !== supplierStatusFilter) return false;
+        if (kw) {
+          const hay = `${item.supplier} ${item.invNo} ${item.items} ${item.receiptNo || ''} ${item.category}`.toLowerCase();
+          if (!hay.includes(kw)) return false;
+        }
+        return true;
+      });
 
       if (list.length === 0) {
         const tr = document.createElement('tr');
         tr.innerHTML = `
-          <td colspan="9" class="py-8 text-center" style="color: var(--text-muted);">
+          <td colspan="10" class="py-8 text-center" style="color: var(--text-muted);">
             <i data-lucide="inbox" class="w-8 h-8 mx-auto mb-2 opacity-50"></i>
-            <p class="font-medium text-xs sm:text-sm">当前核算期间 (${activeMonth === 'ALL' ? '2026全年' : activeMonth}) 暂无进货账单记录</p>
-            <p class="text-xs opacity-75 mt-1">点击右上角【新增进货账单】即可录入供应商发票或送货单，随时支持修改与删除。</p>
+            <p class="font-medium text-xs sm:text-sm">当前筛选条件下暂无进货账单记录</p>
+            <p class="text-xs opacity-75 mt-1">点击右上角【新增进货账单】即可录入供应商发票或送货单，随时支持修改与合并还款。</p>
           </td>
         `;
         tbody.appendChild(tr);
       } else {
         list.forEach(item => {
-          total += item.amount;
-          const isPaid = item.status.includes('已结清');
-          if (isPaid) paid += item.amount; else unpaid += item.amount;
+          const st = getSupplierAmounts(item);
+          const badgeClass = st.status === '已结清'
+            ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400'
+            : st.status === '部分付款'
+              ? 'bg-amber-500/15 text-amber-600 dark:text-amber-400'
+              : 'bg-rose-500/15 text-rose-600 dark:text-rose-400';
+          const driveLink = item.driveUrl
+            ? ` <a href="${item.driveUrl}" target="_blank" rel="noopener" class="text-sky-500 hover:underline font-semibold ml-1">原件</a>`
+            : '';
 
           const tr = document.createElement('tr');
           tr.className = "transition hover:bg-slate-50 dark:hover:bg-slate-800/40 text-xs sm:text-sm";
@@ -3613,13 +4058,17 @@ function renderSuppliersTable() {
             <td class="py-3 px-4 font-bold text-current">${item.supplier}</td>
             <td class="py-3 px-4 text-xs" style="color: var(--text-muted);">${item.category}</td>
             <td class="py-3 px-4 mono text-xs font-semibold">${item.invNo}</td>
-            <td class="py-3 px-4 mono font-bold" style="color: var(--accent-amber);">RM ${item.amount.toFixed(2)}</td>
-            <td class="py-3 px-4">
-              <span class="text-xs px-2.5 py-0.5 rounded-full font-bold ${isPaid ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400' : 'bg-rose-500/15 text-rose-600 dark:text-rose-400'}">
-                ${item.status}
+            <td class="py-3 px-4 mono font-bold" style="color: var(--accent-amber);">RM ${st.amount.toFixed(2)}</td>
+            <td class="py-3 px-4 mono text-xs whitespace-nowrap">
+              <span class="text-emerald-600 dark:text-emerald-400">已付 ${st.paid.toFixed(2)}</span><br>
+              <span class="${st.unpaid > 0 ? 'text-rose-500 font-bold' : ''}" style="${st.unpaid > 0 ? '' : 'color: var(--text-muted);'}">未付 ${st.unpaid.toFixed(2)}</span>
+            </td>
+            <td class="py-3 px-4 whitespace-nowrap">
+              <span class="text-xs px-2.5 py-0.5 rounded-full font-bold ${badgeClass}">
+                ${st.status}
               </span>
             </td>
-            <td class="py-3 px-4 mono text-xs" style="color: var(--text-muted);">${item.receiptNo || '-'}</td>
+            <td class="py-3 px-4 mono text-xs" style="color: var(--text-muted);">${item.receiptNo || '-'}${driveLink}</td>
             <td class="py-3 px-4 text-xs" style="color: var(--text-secondary);">${item.items}</td>
             <td class="py-3 px-4 text-right whitespace-nowrap">
               <button onclick="editSupplier('${item.id}')" class="text-xs px-2.5 py-1 rounded-lg border font-semibold text-emerald-600 dark:text-emerald-400 hover:bg-emerald-500/10 mr-1.5 transition" title="修改该笔进货账单">
@@ -3629,7 +4078,7 @@ function renderSuppliersTable() {
                 删除
               </button>
               <button onclick="toggleSupplierStatus('${item.id}')" class="text-xs px-2.5 py-1 rounded-lg border font-semibold transition" style="border-color: var(--border-subtle); color: var(--text-secondary);">
-                ${isPaid ? '标记待付' : '核销结清'}
+                ${st.status === '已结清' ? '标记待付' : '核销结清'}
               </button>
             </td>
           `;
@@ -3640,6 +4089,17 @@ function renderSuppliersTable() {
       document.getElementById('supp-sum-total').innerText = `RM ${total.toLocaleString('en-US', {minimumFractionDigits: 2})}`;
       document.getElementById('supp-sum-unpaid').innerText = `RM ${unpaid.toLocaleString('en-US', {minimumFractionDigits: 2})}`;
       document.getElementById('supp-sum-paid').innerText = `RM ${paid.toLocaleString('en-US', {minimumFractionDigits: 2})}`;
+
+      const unpaidCnt = baseList.filter(i => getSupplierAmounts(i).unpaid > 0.009).length;
+      const vendorCnt = new Set(baseList.map(i => i.supplier)).size;
+      const batchCnt = batchPaymentsList.filter(p => activeMonth === 'ALL' || (p.date || '').startsWith(activeMonth)).length;
+      const setTxt = (id, t) => { const el = document.getElementById(id); if (el) el.innerText = t; };
+      setTxt('supp-hub-unpaid-sub', unpaidCnt > 0 ? `${unpaidCnt} 笔待付 · 共 RM ${unpaid.toFixed(2)}` : '全部已结清');
+      setTxt('supp-hub-all-sub', `共 ${baseList.length} 张发票`);
+      setTxt('supp-hub-batch-sub', `${batchCnt} 笔合并转账`);
+      setTxt('supp-hub-vendor-sub', `${vendorCnt} 家供应商`);
+
+      if (typeof lucide !== 'undefined' && lucide.createIcons) lucide.createIcons();
     }
 
     
@@ -3888,10 +4348,21 @@ function renderSuppliersTable() {
       document.getElementById('inp-supp-inv').value = "";
       document.getElementById('inp-supp-amount').value = "";
       document.getElementById('inp-supp-status').value = "未付款";
+      document.getElementById('inp-supp-paid').value = "0.00";
+      document.getElementById('inp-supp-drive').value = "";
       document.getElementById('inp-supp-items').value = "";
       document.getElementById('inp-supp-receipt').value = "";
 
       document.getElementById('modal-supplier').classList.remove('hidden');
+    }
+
+    function onSupplierStatusChange() {
+      const status = document.getElementById('inp-supp-status').value;
+      const amt = parseFloat(document.getElementById('inp-supp-amount').value) || 0;
+      const paidInp = document.getElementById('inp-supp-paid');
+      if (!paidInp) return;
+      if (status === '已结清') paidInp.value = amt ? amt.toFixed(2) : '';
+      else if (status === '未付款') paidInp.value = '0.00';
     }
 
     function closeSupplierModal() {
@@ -3914,12 +4385,15 @@ function renderSuppliersTable() {
       document.getElementById('btn-delete-supplier').classList.remove('hidden');
       document.getElementById('supplier-preset-box').classList.add('hidden');
 
+      const st = getSupplierAmounts(item);
       document.getElementById('inp-supp-date').value = item.date;
       document.getElementById('inp-supp-cat').value = item.category;
       document.getElementById('inp-supp-supplier').value = item.supplier;
       document.getElementById('inp-supp-inv').value = item.invNo || '';
-      document.getElementById('inp-supp-amount').value = item.amount;
-      document.getElementById('inp-supp-status').value = item.status;
+      document.getElementById('inp-supp-amount').value = st.amount;
+      document.getElementById('inp-supp-status').value = st.status;
+      document.getElementById('inp-supp-paid').value = st.paid.toFixed(2);
+      document.getElementById('inp-supp-drive').value = item.driveUrl || '';
       document.getElementById('inp-supp-items').value = item.items || '';
       document.getElementById('inp-supp-receipt').value = item.receiptNo || '';
 
@@ -3934,21 +4408,38 @@ function renderSuppliersTable() {
       const supplier = document.getElementById('inp-supp-supplier').value.trim();
       const invNo = document.getElementById('inp-supp-inv').value.trim() || ('INV-' + Math.floor(1000 + Math.random()*9000));
       const amount = parseFloat(document.getElementById('inp-supp-amount').value) || 0;
-      const status = document.getElementById('inp-supp-status').value;
+      let status = document.getElementById('inp-supp-status').value;
+      let paidAmount = parseFloat(document.getElementById('inp-supp-paid').value);
+      if (isNaN(paidAmount)) paidAmount = status === '已结清' ? amount : 0;
+      if (status === '已结清') paidAmount = amount;
+      else if (status === '未付款') paidAmount = 0;
+      else {
+        paidAmount = Math.min(Math.max(paidAmount, 0), amount);
+        if (paidAmount >= amount - 0.009) status = '已结清';
+        else if (paidAmount <= 0.009) status = '未付款';
+      }
+      const driveUrl = document.getElementById('inp-supp-drive').value.trim();
       const items = document.getElementById('inp-supp-items').value.trim() || '食材原料';
-      const receiptNo = document.getElementById('inp-supp-receipt').value.trim() || (status.includes('已结清') ? ('OR-' + date.replace(/-/g, '')) : '');
+      const receiptNo = document.getElementById('inp-supp-receipt').value.trim() || (status === '已结清' ? ('OR-' + date.replace(/-/g, '')) : '');
 
       if (editId) {
         const idx = suppliersList.findIndex(x => x.id === editId);
         if (idx !== -1) {
-          suppliersList[idx] = { id: editId, date, supplier, category, invNo, amount, status, receiptNo, items };
+          suppliersList[idx] = { id: editId, date, supplier, category, invNo, amount, paidAmount: +paidAmount.toFixed(2), status, receiptNo, driveUrl, items };
         }
       } else {
         const newRecord = {
           id: 'sup_' + Date.now(),
-          date, supplier, category, invNo, amount, status, receiptNo, items
+          date, supplier, category, invNo, amount, paidAmount: +paidAmount.toFixed(2), status, receiptNo, driveUrl, items
         };
         suppliersList.unshift(newRecord);
+        if (typeof postRecordToGoogleSheet === 'function') {
+          postRecordToGoogleSheet('2027_买货进货单', [
+            newRecord.id, date, date.slice(0, 7), supplier, invNo, category, items,
+            amount.toFixed(2), paidAmount.toFixed(2), (amount - paidAmount).toFixed(2),
+            status, receiptNo, '', '', driveUrl, '', ''
+          ], ['单据编号','发票日期','月份','供应商名称','发票号码','采购分类','摘要明细','应付总额(RM)','已付金额(RM)','未付余额(RM)','付款状态','关联付款批号','付款方式','是否正式单/e-Invoice','Drive原件链接','实体夹归档编号','备注']);
+        }
       }
 
       saveSuppliersToStorage();
@@ -3977,16 +4468,189 @@ function renderSuppliersTable() {
     function toggleSupplierStatus(id) {
       const item = suppliersList.find(s => s.id === id);
       if (!item) return;
-      if (item.status.includes('已结清')) {
+      const st = getSupplierAmounts(item);
+      if (st.status === '已结清') {
         item.status = '未付款';
+        item.paidAmount = 0;
         item.receiptNo = '';
       } else {
         item.status = '已结清';
-        item.receiptNo = 'OR-' + new Date().toISOString().split('T')[0].replace(/-/g, '');
+        item.paidAmount = st.amount;
+        if (!item.receiptNo) item.receiptNo = 'OR-' + new Date().toISOString().split('T')[0].replace(/-/g, '');
       }
       saveSuppliersToStorage();
       renderSuppliersTable();
       renderOverviewTab();
+    }
+
+    // -------------------------------------------------------------
+    // 合并还款 / 批量勾销 (BATCH PAYMENTS)
+    // -------------------------------------------------------------
+    function openBatchPaymentModal() {
+      const unpaidSuppliers = Array.from(new Set(
+        suppliersList.filter(s => getSupplierAmounts(s).unpaid > 0.009).map(s => s.supplier)
+      ));
+      const sel = document.getElementById('bp-supplier-filter');
+      sel.innerHTML = `<option value="ALL">全部有欠款的供应商 (${unpaidSuppliers.length} 家)</option>` +
+        unpaidSuppliers.map(name => `<option value="${name.replace(/"/g, '&quot;')}">${name}</option>`).join('');
+      if (supplierNameFilter !== 'ALL' && unpaidSuppliers.includes(supplierNameFilter)) {
+        sel.value = supplierNameFilter;
+      }
+      document.getElementById('bp-date').value = new Date().toISOString().split('T')[0];
+      document.getElementById('bp-ref').value = '';
+      document.getElementById('bp-drive').value = '';
+      document.getElementById('bp-notes').value = '';
+      renderBatchPaymentInvoiceList();
+      document.getElementById('modal-batch-payment').classList.remove('hidden');
+      if (typeof lucide !== 'undefined' && lucide.createIcons) lucide.createIcons();
+    }
+
+    function closeBatchPaymentModal() {
+      document.getElementById('modal-batch-payment').classList.add('hidden');
+    }
+
+    function renderBatchPaymentInvoiceList() {
+      const box = document.getElementById('bp-invoice-list');
+      const filterName = document.getElementById('bp-supplier-filter').value;
+      const unpaidItems = suppliersList.filter(item => {
+        const st = getSupplierAmounts(item);
+        if (st.unpaid <= 0.009) return false;
+        if (filterName !== 'ALL' && item.supplier !== filterName) return false;
+        return true;
+      }).sort((a, b) => (a.date || '').localeCompare(b.date || ''));
+
+      if (unpaidItems.length === 0) {
+        box.innerHTML = `<div class="py-6 text-center text-xs" style="color: var(--text-muted);">目前没有未付款 / 部分付款的进货单 🎉</div>`;
+        recalcBatchPaymentSummary();
+        return;
+      }
+
+      box.innerHTML = unpaidItems.map(item => {
+        const st = getSupplierAmounts(item);
+        return `
+          <label class="flex items-center justify-between gap-3 px-3 py-2.5 cursor-pointer hover:bg-emerald-500/5">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <input type="checkbox" class="bp-check w-4 h-4 accent-emerald-600" data-id="${item.id}" data-max="${st.unpaid.toFixed(2)}" onchange="recalcBatchPaymentSummary()">
+              <div class="min-w-0">
+                <div class="font-semibold text-current truncate">${item.supplier} · <span class="mono">${item.invNo}</span></div>
+                <div class="text-[11px]" style="color: var(--text-muted);">${item.date} ｜ ${item.items || item.category} ｜ 未付余额 RM ${st.unpaid.toFixed(2)}</div>
+              </div>
+            </div>
+            <input type="number" step="0.01" min="0.01" max="${st.unpaid.toFixed(2)}" value="${st.unpaid.toFixed(2)}" data-amt-for="${item.id}" oninput="recalcBatchPaymentSummary()" onclick="event.stopPropagation()" class="bp-amt w-24 text-right mono font-bold border rounded-lg px-2 py-1 text-xs" style="background-color: var(--bg-card); border-color: var(--border-subtle); color: var(--accent-emerald);">
+          </label>`;
+      }).join('');
+      recalcBatchPaymentSummary();
+    }
+
+    function recalcBatchPaymentSummary() {
+      let count = 0, total = 0;
+      document.querySelectorAll('.bp-check:checked').forEach(chk => {
+        const id = chk.getAttribute('data-id');
+        const max = parseFloat(chk.getAttribute('data-max')) || 0;
+        const amtInp = document.querySelector(`[data-amt-for="${id}"]`);
+        const val = Math.min(Math.max(parseFloat(amtInp?.value) || 0, 0), max);
+        count += 1;
+        total += val;
+      });
+      document.getElementById('bp-summary-count').innerText = `已勾选 ${count} 张单`;
+      document.getElementById('bp-summary-total').innerText = `RM ${total.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+    }
+
+    function saveBatchPayment(e) {
+      e.preventDefault();
+      const checked = Array.from(document.querySelectorAll('.bp-check:checked'));
+      if (checked.length === 0) {
+        alert('请至少勾选 1 张要核销的发票。');
+        return;
+      }
+      const date = document.getElementById('bp-date').value;
+      const account = document.getElementById('bp-account').value;
+      const refNo = document.getElementById('bp-ref').value.trim();
+      const driveUrl = document.getElementById('bp-drive').value.trim();
+      const notes = document.getElementById('bp-notes').value.trim();
+
+      const ym = date.slice(0, 7).replace('-', '');
+      const seq = String(batchPaymentsList.filter(p => (p.id || '').startsWith(`PAY-${ym}-`)).length + 1).padStart(3, '0');
+      const batchId = `PAY-${ym}-${seq}`;
+
+      const allocations = [];
+      let totalAmount = 0;
+      const suppSet = new Set();
+
+      checked.forEach(chk => {
+        const id = chk.getAttribute('data-id');
+        const item = suppliersList.find(s => s.id === id);
+        if (!item) return;
+        const st = getSupplierAmounts(item);
+        const amtInp = document.querySelector(`[data-amt-for="${id}"]`);
+        const applied = +(Math.min(Math.max(parseFloat(amtInp?.value) || 0, 0), st.unpaid)).toFixed(2);
+        if (applied <= 0) return;
+
+        item.paidAmount = +(st.paid + applied).toFixed(2);
+        item.status = item.paidAmount >= st.amount - 0.009 ? '已结清' : '部分付款';
+        const existingRefs = (item.receiptNo || '').split(',').map(x => x.trim()).filter(Boolean);
+        if (!existingRefs.includes(batchId)) existingRefs.push(batchId);
+        item.receiptNo = existingRefs.join(', ');
+
+        allocations.push({ supplierId: item.id, invNo: item.invNo, applied });
+        totalAmount += applied;
+        suppSet.add(item.supplier);
+      });
+
+      if (allocations.length === 0) {
+        alert('核销金额需大于 0。');
+        return;
+      }
+
+      const supplierLabel = suppSet.size === 1 ? Array.from(suppSet)[0] : `多供应商(${suppSet.size}家)`;
+      const bpRecord = {
+        id: batchId,
+        date,
+        supplier: supplierLabel,
+        totalAmount: +totalAmount.toFixed(2),
+        account,
+        refNo,
+        driveUrl,
+        notes,
+        allocations
+      };
+
+      batchPaymentsList.unshift(bpRecord);
+      saveBatchPaymentsToStorage();
+      saveSuppliersToStorage();
+
+      if (typeof postRecordToGoogleSheet === 'function') {
+        postRecordToGoogleSheet('2027_还款批次记录', [
+          batchId, date, date.slice(0, 7), supplierLabel, totalAmount.toFixed(2),
+          account, refNo, allocations.map(a => `${a.invNo}(RM${a.applied.toFixed(2)})`).join(', '),
+          driveUrl, '', notes
+        ], ['付款批号','转账日期','月份','供应商名称','转账总金额(RM)','付款账户','Bank Ref No','关联核销发票编号','转账截图Drive链接','实体夹归档编号','备注']);
+      }
+
+      closeBatchPaymentModal();
+      renderAllViews();
+      alert(`✅ 已生成还款批次 ${batchId}\n共核销 ${allocations.length} 张单，合计 RM ${totalAmount.toFixed(2)}`);
+    }
+
+    function deleteBatchPayment(batchId) {
+      const bp = batchPaymentsList.find(p => p.id === batchId);
+      if (!bp) return;
+      if (!confirm(`确认撤回还款批次 ${batchId}（RM ${parseFloat(bp.totalAmount || 0).toFixed(2)}）？\n撤回后，关联发票的已付金额将自动回退。`)) return;
+
+      (bp.allocations || []).forEach(a => {
+        const item = suppliersList.find(s => s.id === a.supplierId);
+        if (!item) return;
+        const st = getSupplierAmounts(item);
+        const newPaid = Math.max(0, +(st.paid - (parseFloat(a.applied) || 0)).toFixed(2));
+        item.paidAmount = newPaid;
+        item.status = newPaid >= st.amount - 0.009 ? '已结清' : (newPaid > 0.009 ? '部分付款' : '未付款');
+        item.receiptNo = (item.receiptNo || '').split(',').map(x => x.trim()).filter(x => x && x !== batchId).join(', ');
+      });
+
+      batchPaymentsList = batchPaymentsList.filter(p => p.id !== batchId);
+      saveBatchPaymentsToStorage();
+      saveSuppliersToStorage();
+      renderAllViews();
     }
 
     // -------------------------------------------------------------
@@ -4686,12 +5350,72 @@ function renderSuppliersTable() {
       renderExpensesTable(filtered);
     }
 
-    // 选项卡切换
+    // 极简主题分组定义（点一个主题进去再看该主题下的子页）
+    const HUB_GROUPS = {
+      income: ['revenue', 'delivery', 'dishes'],
+      purchase: ['suppliers', 'material-costs'],
+      expense: ['expenses'],
+      report: ['pnl', 'overview', 'menu-manager', 'settings']
+    };
+
+    function findHubGroupForTab(tabId) {
+      for (const [g, list] of Object.entries(HUB_GROUPS)) {
+        if (list.includes(tabId)) return g;
+      }
+      return 'report';
+    }
+
+    function refreshHomeHubStats() {
+      const mSupp = (suppliersList || []).filter(s => activeMonth === 'ALL' || (s.date || '').startsWith(activeMonth));
+      const unpaid = mSupp.reduce((sum, s) => sum + getSupplierAmounts(s).unpaid, 0);
+      const mExp = (expensesList || []).filter(e => activeMonth === 'ALL' || (e.date || '').startsWith(activeMonth));
+      const expTotal = mExp.reduce((sum, e) => sum + (parseFloat(e.amount) || 0), 0);
+      const elU = document.getElementById('hub-kpi-unpaid');
+      const elC = document.getElementById('hub-kpi-supp-count');
+      const elE = document.getElementById('hub-kpi-exp-total');
+      if (elU) elU.innerText = `RM ${unpaid.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+      if (elC) elC.innerText = `${mSupp.length} 笔`;
+      if (elE) elE.innerText = `RM ${expTotal.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+    }
+
+    function goHomeHub() {
+      const home = document.getElementById('tab-content-home');
+      const bar = document.getElementById('hub-subnav-bar');
+      if (home) home.classList.remove('hidden');
+      if (bar) bar.classList.add('hidden');
+      const tabs = ['overview', 'expenses', 'revenue', 'suppliers', 'material-costs', 'delivery', 'dishes', 'pnl', 'settings', 'menu-manager'];
+      tabs.forEach(t => {
+        const content = document.getElementById(`tab-content-${t}`);
+        if (content) content.classList.add('hidden');
+      });
+      refreshHomeHubStats();
+      if (typeof lucide !== 'undefined' && lucide.createIcons) lucide.createIcons();
+    }
+
+    function openHubGroup(groupId) {
+      const list = HUB_GROUPS[groupId];
+      if (!list || list.length === 0) return;
+      switchTab(list[0]);
+      if (groupId === 'purchase' && typeof openSupplierView === 'function') {
+        openSupplierView('home');
+      }
+    }
+
+    // 选项卡切换（自动收起首页，顶部只显示当前主题相关的子标签）
     function switchTab(tabId) {
       const tabs = ['overview', 'expenses', 'revenue', 'suppliers', 'material-costs', 'delivery', 'dishes', 'pnl', 'settings', 'menu-manager'];
+      const home = document.getElementById('tab-content-home');
+      const bar = document.getElementById('hub-subnav-bar');
+      const group = findHubGroupForTab(tabId);
+      const groupTabs = HUB_GROUPS[group] || [];
+
+      if (home) home.classList.add('hidden');
+      if (bar) bar.classList.remove('hidden');
+
       tabs.forEach(t => {
         const btn = document.getElementById(`nav-btn-${t}`);
         const content = document.getElementById(`tab-content-${t}`);
+        if (btn) btn.classList.toggle('hidden', !groupTabs.includes(t));
         if (btn && content) {
           if (t === tabId) {
             btn.classList.add('active');
