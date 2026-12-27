@@ -1291,8 +1291,15 @@
           </div>
 
           <div class="form-field-wrap" id="fieldDeliveryAddressWrap" style="display: none;">
-            <label class="form-field-label" for="orderDeliveryAddress">送餐详细地址 *</label>
-            <input type="text" id="orderDeliveryAddress" class="form-field-input" placeholder="请输入详细门牌与路名/大楼名称">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:6px;">
+              <label class="form-field-label" for="orderDeliveryAddress" style="margin-bottom:0;">送餐详细地址 *</label>
+              <button type="button" onclick="useCurrentLocationForDelivery()" style="font-size:11px; font-weight:700; color:#0f766e; background:#f0fdfa; border:1px solid #99f6e4; border-radius:8px; padding:3px 8px; cursor:pointer;">📡 获取当前定位</button>
+            </div>
+            <div style="display:flex; gap:6px; align-items:stretch;">
+              <input type="text" id="orderDeliveryAddress" class="form-field-input" style="flex:1;" placeholder="请输入门牌与路名/公寓名 (如: The Astaka)" onblur="estimateDeliveryFeeFromAddress(false)">
+              <button type="button" id="btnEstimateDelivery" onclick="estimateDeliveryFeeFromAddress(true)" style="white-space:nowrap; font-size:12px; font-weight:700; color:#fff; background:#ea580c; border:none; border-radius:10px; padding:0 12px; cursor:pointer;">📍 估算运费</button>
+            </div>
+            <div id="deliveryEstimateBox" style="display:none; margin-top:8px; padding:10px 12px; border-radius:10px; background:#fff7ed; border:1px solid #fed7aa; font-size:12px; line-height:1.5; color:#9a3412;"></div>
           </div>
 
           <div class="form-field-wrap">
@@ -2929,6 +2936,153 @@
       document.getElementById("btnModePickup").classList.toggle("active", mode === '自取');
       document.getElementById("btnModeDelivery").classList.toggle("active", mode === '外送');
       document.getElementById("fieldDeliveryAddressWrap").style.display = mode === '外送' ? "block" : "none";
+      const feeNotice = document.getElementById("deliveryFeeNotice");
+      if (feeNotice) {
+        feeNotice.innerHTML = mode === '外送'
+          ? '• <b>外卖运费</b>：输入地址点击「估算运费」可先看大概参考价，最终以实际 Lalamove 叫车为准。'
+          : '• <b>外卖运费</b>：外卖订单需由店员根据具体送餐距离与骑手实时确认。';
+      }
+      renderCartItems();
+    }
+
+    // 门店起点坐标 (31, Jalan Austin Height 7/2, Taman Mount Austin, JB)
+    const STORE_COORDS = { lat: 1.5581, lng: 103.7756 };
+    let lastDeliveryEstimate = null; // { minRm, maxRm, km, label, source }
+
+    // 新山常见区域参考经纬度兜底表 (防止部分公寓/新路名免费接口搜不到)
+    const JB_AREA_COORDS = [
+      { kw: ['austin height', 'mount austin', 'austin', 'palazio', 'akademik', 'manhattan'], lat: 1.5581, lng: 103.7756, label: 'Taman Mount Austin' },
+      { kw: ['setia indah', 'seri austin', 'eco spring', 'eco palladium', 'adda height'], lat: 1.5720, lng: 103.7600, label: 'Setia Indah / Seri Austin' },
+      { kw: ['taman gaya', 'desa tebrau', 'aeon tebrau', 'toppen', 'ikea', 'sasa'], lat: 1.5515, lng: 103.7960, label: 'Tebrau / Taman Gaya' },
+      { kw: ['johor jaya', 'molek', 'taman molek', 'pondok'], lat: 1.5335, lng: 103.7915, label: 'Johor Jaya / Taman Molek' },
+      { kw: ['southkey', 'mid valley', 'midvalley', 'sentosa', 'pelangi'], lat: 1.4980, lng: 103.7775, label: 'Southkey / Pelangi' },
+      { kw: ['permas', 'permas jaya'], lat: 1.4960, lng: 103.8160, label: 'Permas Jaya' },
+      { kw: ['astaka', 'ciq', 'jb central', 'r&f', 'princess cove', 'city square', 'kim teng'], lat: 1.4690, lng: 103.7630, label: 'JB Town / The Astaka / CIQ' },
+      { kw: ['green haven', 'plentong', 'masai', 'cattley'], lat: 1.4925, lng: 103.8420, label: 'Green Haven / Masai / Plentong' },
+      { kw: ['larkin', 'kempas', 'tampoi', 'paradigm'], lat: 1.5030, lng: 103.7260, label: 'Larkin / Tampoi / Kempas' },
+      { kw: ['skudai', 'sutera', 'bukit indah', 'horizon hills', 'sky trees', 'serambi'], lat: 1.5150, lng: 103.6580, label: 'Skudai / Bukit Indah / Sutera' }
+    ];
+
+    function calcHaversineKm(lat1, lng1, lat2, lng2) {
+      const toRad = d => d * Math.PI / 180;
+      const R = 6371;
+      const dLat = toRad(lat2 - lat1);
+      const dLng = toRad(lng2 - lng1);
+      const a = Math.sin(dLat / 2) ** 2 + Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLng / 2) ** 2;
+      return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+    }
+
+    function calcEstimatedLalamoveRange(straightKm) {
+      // 道路绕行系数约 1.35x；结合店里 163 笔新山 Lalamove 摩托车真实运费规律校准
+      const roadKm = Math.max(1.0, straightKm * 1.35);
+      let base = 5.5 + Math.max(0, roadKm - 2.0) * 0.65;
+      if (roadKm > 16) base += (roadKm - 16) * 0.45;
+      const minRm = Math.max(6, Math.floor(base));
+      const maxRm = Math.ceil(base + 3);
+      return { roadKm: +roadKm.toFixed(1), minRm, maxRm };
+    }
+
+    function renderDeliveryEstimateBox(html, isError = false) {
+      const box = document.getElementById("deliveryEstimateBox");
+      if (!box) return;
+      box.style.display = "block";
+      box.style.background = isError ? "#fef2f2" : "#fff7ed";
+      box.style.borderColor = isError ? "#fecaca" : "#fed7aa";
+      box.style.color = isError ? "#991b1b" : "#9a3412";
+      box.innerHTML = html;
+    }
+
+    async function estimateDeliveryFeeFromAddress(showAlertIfEmpty = false) {
+      const inputEl = document.getElementById("orderDeliveryAddress");
+      const addr = inputEl ? inputEl.value.trim() : "";
+      if (!addr) {
+        lastDeliveryEstimate = null;
+        if (showAlertIfEmpty) alert("请先输入送餐地址再估算运费！");
+        return;
+      }
+
+      renderDeliveryEstimateBox(`⏳ 正在根据地址估算 Lalamove 运费...`);
+
+      let lat = null, lng = null, matchedLabel = "";
+      try {
+        const q = encodeURIComponent(`${addr}, Johor Bahru, Johor, Malaysia`);
+        const url = `https://nominatim.openstreetmap.org/search?format=json&limit=1&viewbox=103.45,1.38,104.05,1.75&bounded=1&q=${q}`;
+        const resp = await fetch(url, { headers: { 'Accept-Language': 'en,zh' } });
+        if (resp.ok) {
+          const arr = await resp.json();
+          if (arr && arr.length > 0) {
+            lat = parseFloat(arr[0].lat);
+            lng = parseFloat(arr[0].lon);
+            matchedLabel = (arr[0].display_name || "").split(',').slice(0, 2).join(', ');
+          }
+        }
+      } catch (e) {
+        console.warn("Geocode fallback:", e);
+      }
+
+      // 兜底匹配新山常见区域关键词
+      if (lat === null || lng === null) {
+        const low = addr.toLowerCase();
+        const hit = JB_AREA_COORDS.find(a => a.kw.some(k => low.includes(k)));
+        if (hit) {
+          lat = hit.lat;
+          lng = hit.lng;
+          matchedLabel = hit.label;
+        }
+      }
+
+      if (lat === null || lng === null) {
+        lastDeliveryEstimate = null;
+        renderDeliveryEstimateBox(`📍 暂未自动定位到该地址的精确坐标，建议点击上方「<b>📡 获取当前定位</b>」或提交订单后由店员实时核对运费。`, false);
+        return;
+      }
+
+      const straightKm = calcHaversineKm(STORE_COORDS.lat, STORE_COORDS.lng, lat, lng);
+      const est = calcEstimatedLalamoveRange(straightKm);
+      lastDeliveryEstimate = { ...est, label: matchedLabel };
+
+      renderDeliveryEstimateBox(`
+        <div style="font-weight:800; color:#c2410c; font-size:13px;">🛵 预估 Lalamove 摩托车运费：约 RM ${est.minRm} ~ RM ${est.maxRm}</div>
+        <div style="font-size:11px; margin-top:2px; color:#7c2d12;">• 定位参考：${matchedLabel}（约 ${est.roadKm} km）</div>
+        <div style="font-size:11px; color:#9a3412;">• 仅供参考，雨天或高峰期可能略有浮动，最终以实际叫车为准。</div>
+      `);
+    }
+
+    function useCurrentLocationForDelivery() {
+      if (!navigator.geolocation) {
+        return alert("当前浏览器不支持定位功能，请直接输入门牌与路名/公寓名称。");
+      }
+      renderDeliveryEstimateBox(`📡 正在获取当前手机定位...`);
+      navigator.geolocation.getCurrentPosition(
+        async (pos) => {
+          const lat = pos.coords.latitude;
+          const lng = pos.coords.longitude;
+          const straightKm = calcHaversineKm(STORE_COORDS.lat, STORE_COORDS.lng, lat, lng);
+          const est = calcEstimatedLalamoveRange(straightKm);
+          let label = `当前定位 (${lat.toFixed(4)}, ${lng.toFixed(4)})`;
+          try {
+            const resp = await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lng}`);
+            if (resp.ok) {
+              const d = await resp.json();
+              if (d && d.display_name) {
+                label = d.display_name.split(',').slice(0, 3).join(', ');
+                const inp = document.getElementById("orderDeliveryAddress");
+                if (inp && !inp.value.trim()) inp.value = label;
+              }
+            }
+          } catch (e) {}
+          lastDeliveryEstimate = { ...est, label };
+          renderDeliveryEstimateBox(`
+            <div style="font-weight:800; color:#c2410c; font-size:13px;">🛵 预估 Lalamove 摩托车运费：约 RM ${est.minRm} ~ RM ${est.maxRm}</div>
+            <div style="font-size:11px; margin-top:2px; color:#7c2d12;">• 已定位：${label}（约 ${est.roadKm} km）</div>
+            <div style="font-size:11px; color:#9a3412;">• 仅供参考，雨天或高峰期可能略有浮动，最终以实际叫车为准。</div>
+          `);
+        },
+        () => {
+          renderDeliveryEstimateBox(`无法获取定位权限，请直接输入门牌与路名/公寓名称后点「估算运费」。`, true);
+        },
+        { enableHighAccuracy: true, timeout: 8000 }
+      );
     }
 
     function renderCartItems() {
@@ -3024,9 +3178,13 @@
         `*【柳州地道螺蛳粉 • 线上${currentOrderMode}订单】*`,
         `---------------------------------`,
         `*顾客姓名:* ${name}`,
-        `*联络电话:* ${phone}`
+        `*联络电话:*`,
+        `${phone}`
       ];
-      if (currentOrderMode === '外送') lines.push(`*送餐地址:* ${addr}`);
+      if (currentOrderMode === '外送') {
+        lines.push(`*📍 送餐地址（长按下面这行直接复制）：*`);
+        lines.push(`${addr}`);
+      }
       if (remarks) lines.push(`*整单备注:* ${remarks}`);
 
       lines.push(`---------------------------------`, `*【餐点明细】*`);
@@ -3053,7 +3211,11 @@
       lines.push(`*【应付总额: RM ${totals.grandTotal.toFixed(2)}】*`);
       lines.push(`---------------------------------`);
       if (currentOrderMode === '外送') {
-        lines.push(`🛵 *运费说明:* 外卖运费需与店员根据地址确认`);
+        if (lastDeliveryEstimate) {
+          lines.push(`🛵 *预估参考运费:* 约 RM ${lastDeliveryEstimate.minRm} ~ RM ${lastDeliveryEstimate.maxRm}（约 ${lastDeliveryEstimate.roadKm} km，仅供参考，最终以实际 Lalamove 叫车为准）`);
+        } else {
+          lines.push(`🛵 *运费说明:* 外卖运费需与店员根据地址确认`);
+        }
       }
       lines.push(`💳 *付款须知:* 自取与外卖均需与店员确认并付款`);
 
