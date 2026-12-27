@@ -2506,6 +2506,13 @@ function doPost(e) {
       {"id":"sup_tgfarm_26033749","date":"2026-03-24","supplier":"TG FARM VEGETABLES (东园蔬菜)","category":"生鲜果蔬配料","invNo":"INV-26033749","amount":50.4,"status":"已结清","receiptNo":"Public Bank 转账","items":"金马伦青葱 1.50kg @RM27.00 (RM40.50), 翁菜 2.20kg @RM4.50 (RM9.90)"},
       {"id":"sup_tgfarm_26034371","date":"2026-03-28","supplier":"TG FARM VEGETABLES (东园蔬菜)","category":"生鲜果蔬配料","invNo":"INV-26034371","amount":30.0,"status":"已结清","receiptNo":"Public Bank 转账","items":"金马伦青葱 Spring Onion Cameron 1.50kg @RM20.00"},
       {"id":"sup_tgfarm_26034779","date":"2026-03-30","supplier":"TG FARM VEGETABLES (东园蔬菜)","category":"生鲜果蔬配料","invNo":"INV-26034779","amount":32.8,"status":"已结清","receiptNo":"Public Bank 转账","items":"金马伦青葱 1.50kg @RM16.00 (RM24.00), 翁菜 2.20kg @RM4.00 (RM8.80)"},
+      {"id":"sup_tgfarm_26040185","date":"2026-04-03","supplier":"TG FARM VEGETABLES (东园蔬菜)","category":"生鲜果蔬配料","invNo":"INV-26040185","amount":24.0,"status":"已结清","receiptNo":"Public Bank 转账","items":"金马伦青葱 Spring Onion Cameron 1.50kg @RM16.00"},
+      {"id":"sup_tgfarm_26040737","date":"2026-04-06","supplier":"TG FARM VEGETABLES (东园蔬菜)","category":"生鲜果蔬配料","invNo":"INV-26040737","amount":31.5,"status":"已结清","receiptNo":"Public Bank 转账","items":"金马伦青葱 Spring Onion Cameron 1.50kg @RM21.00"},
+      {"id":"sup_tgfarm_26042008","date":"2026-04-14","supplier":"TG FARM VEGETABLES (东园蔬菜)","category":"生鲜果蔬配料","invNo":"INV-26042008","amount":18.9,"status":"已结清","receiptNo":"Public Bank 转账","items":"翁菜 Kang Kong 4.20kg @RM4.50"},
+      {"id":"sup_tgfarm_26042810","date":"2026-04-20","supplier":"TG FARM VEGETABLES (东园蔬菜)","category":"生鲜果蔬配料","invNo":"INV-26042810","amount":18.0,"status":"已结清","receiptNo":"Public Bank 转账","items":"金马伦青葱 Spring Onion Cameron 1.50kg @RM12.00"},
+      {"id":"sup_tgfarm_26043101","date":"2026-04-22","supplier":"TG FARM VEGETABLES (东园蔬菜)","category":"生鲜果蔬配料","invNo":"INV-26043101","amount":27.5,"status":"已结清","receiptNo":"Public Bank 转账","items":"翁菜 Kang Kong 5.50kg @RM5.00"},
+      {"id":"sup_tgfarm_26043621","date":"2026-04-25","supplier":"TG FARM VEGETABLES (东园蔬菜)","category":"生鲜果蔬配料","invNo":"INV-26043621","amount":15.0,"status":"已结清","receiptNo":"Public Bank 转账","items":"金马伦青葱 Spring Onion Cameron 1.50kg @RM10.00"},
+      {"id":"sup_tgfarm_26044459","date":"2026-04-29","supplier":"TG FARM VEGETABLES (东园蔬菜)","category":"生鲜果蔬配料","invNo":"INV-26044459","amount":20.8,"status":"已结清","receiptNo":"Public Bank 转账","items":"翁菜 Kang Kong 3.20kg @RM6.50"},
       {"id":"sup_tgfarm_26044675","date":"2026-05-01","supplier":"TG FARM VEGETABLES (东园蔬菜)","category":"生鲜果蔬配料","invNo":"INV-26044675","amount":13.5,"status":"已结清","receiptNo":"Public Bank 转账","items":"金马伦青葱 Spring Onion Cameron 1.50kg @RM9.00"},
       {"id":"sup_tgfarm_26050735","date":"2026-05-05","supplier":"TG FARM VEGETABLES (东园蔬菜)","category":"生鲜果蔬配料","invNo":"INV-26050735","amount":14.4,"status":"已结清","receiptNo":"Public Bank 转账","items":"金马伦青葱 Spring Onion Cameron 1.60kg @RM9.00"},
       {"id":"sup_tgfarm_26051248","date":"2026-05-09","supplier":"TG FARM VEGETABLES (东园蔬菜)","category":"生鲜果蔬配料","invNo":"INV-26051248","amount":9.0,"status":"已结清","receiptNo":"Public Bank 转账","items":"金马伦青葱 Spring Onion Cameron 1.50kg @RM6.00"},
@@ -2941,7 +2948,7 @@ function loadDataFromStorage() {
       }
 
       // 4. 供应商进货账单 (汇丰贸易 2026年 1-9月 54 笔真实采购账单，总额 RM 48,043.74)
-      const localSupp = localStorage.getItem('laiwan_finance_suppliers_v16');
+      const localSupp = localStorage.getItem('laiwan_finance_suppliers_v17');
       if (localSupp !== null) {
         try { suppliersList = JSON.parse(localSupp); } catch(e) { suppliersList = DEFAULT_SUPPLIERS; }
       }
@@ -3475,7 +3482,7 @@ function saveExpensesToStorage() {
       localStorage.setItem('laiwan_finance_day_notes_v2', JSON.stringify(dayNotesMap));
     }
     function saveSuppliersToStorage() {
-      localStorage.setItem('laiwan_finance_suppliers_v16', JSON.stringify(suppliersList));
+      localStorage.setItem('laiwan_finance_suppliers_v17', JSON.stringify(suppliersList));
     }
 
     function saveBatchPaymentsToStorage() {
