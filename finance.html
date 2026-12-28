@@ -2786,7 +2786,7 @@ function loadDataFromStorage() {
       }
 
       // 1. 杂支
-      const localExp = localStorage.getItem('laiwan_finance_expenses_v48');
+      const localExp = localStorage.getItem('laiwan_finance_expenses_v49');
       if (localExp) {
         try { expensesList = JSON.parse(localExp); } catch(e) {}
       }
@@ -2964,7 +2964,8 @@ function loadDataFromStorage() {
           { id: "exp_jaya_meal_20261219", date: "2026-12-19", category: "员工福利与宿舍", name: "【Jaya Grocer】门市员工餐食材采购（鸡翅根/鸡腿/鸡胗/老母鸡/春鸡/鱼套餐）", amount: 56.7, payment: "VISA ****4810 (店主垫付待报销)", ref: "JGAH26353150045", handled: "店主垫付", notes: "Jaya Grocer Mount Austin 员工餐采购 (原价RM66.70，Voucher抵扣RM10.00，VISA实刷RM56.70，授权码462704)" },
           { id: "exp_pdd_20261220", date: "2026-12-20", category: "打包与外卖耗材", name: "【拼多多】冠品 80×60 无管芯热敏收银打印纸（整箱 100 卷）", amount: 70.04, payment: "TNG eWallet (店主垫付待报销)", ref: "261220-561502042430074", handled: "店主垫付", notes: "冠品文化用品专营店 80x60升级原纸无管芯后厨/外卖小票热敏纸100卷 (原价¥178.82用6折券及首件减实付¥111.43含SST¥10.13，TnG扣款RM70.04，交易号TP26122000001915666430220)" },
           { id: "exp_pdd_20261221", date: "2026-12-21", category: "打包与外卖耗材", name: "【拼多多】德佟 30×20mm 四防热敏不干胶标签纸（5 卷）", amount: 7.05, payment: "TNG eWallet (店主垫付待报销)", ref: "261221-657006324030074", handled: "店主垫付", notes: "广东不干胶标签 德佟P1/P2/DP23/DP30/DP80横版30x20x320张/卷×5卷 (实付¥11.17含SST¥1.02，TnG扣款RM7.05，交易号TP26122100001939949576408)" },
-          { id: "exp_ssm_20261225", date: "2026-12-25", category: "政府执照与法定费用", name: "【SSM】LIUZHOU LUOSIFEN RESTAURANT 商业执照续期 + Business Info", amount: 70.00, payment: "FPX (店主垫付待报销)", ref: "EBT007819647", handled: "店主垫付", notes: "SSM EZBIZ 续期注册号 202403127057 (RA0112637-K) 有效期至 2028-11-08 (续期RM60.00 + Business Info RM10.00，收据号EB20261225000842，FPX交易号E2026122501121)" }
+          { id: "exp_ssm_20261225", date: "2026-12-25", category: "政府执照与法定费用", name: "【SSM】LIUZHOU LUOSIFEN RESTAURANT 商业执照续期 + Business Info", amount: 70.00, payment: "FPX (店主垫付待报销)", ref: "EBT007819647", handled: "店主垫付", notes: "SSM EZBIZ 续期注册号 202403127057 (RA0112637-K) 有效期至 2028-11-08 (续期RM60.00 + Business Info RM10.00，收据号EB20261225000842，FPX交易号E2026122501121)" },
+          { id: "exp_print_20261228", date: "2026-12-28", category: "杂项维修与维护", name: "【文具打印】Berjaya Book & Stationery 打印A4彩图+过胶 (2张)", amount: 7.00, payment: "TNG eWallet (店主垫付待报销)", ref: "C1-CS-135298", handled: "店主垫付", notes: "Berjaya Book & Stationery Shop (Setia Indah) 过胶 Laminating×2 (RM5.00) + A4彩色打印×2 (RM2.00)，TNG 实付 RM7.00" }
         ];
         
         ensureFixedMonthlyOpex('2026-11');
@@ -3534,7 +3535,7 @@ function loadDataFromStorage() {
     }
 
 function saveExpensesToStorage() {
-      localStorage.setItem('laiwan_finance_expenses_v48', JSON.stringify(expensesList));
+      localStorage.setItem('laiwan_finance_expenses_v49', JSON.stringify(expensesList));
     }
     function saveDayNotesToStorage() {
       localStorage.setItem('laiwan_finance_day_notes_v2', JSON.stringify(dayNotesMap));
