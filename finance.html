@@ -2786,7 +2786,7 @@ function loadDataFromStorage() {
       }
 
       // 1. 杂支
-      const localExp = localStorage.getItem('laiwan_finance_expenses_v47');
+      const localExp = localStorage.getItem('laiwan_finance_expenses_v48');
       if (localExp) {
         try { expensesList = JSON.parse(localExp); } catch(e) {}
       }
@@ -2936,8 +2936,10 @@ function loadDataFromStorage() {
           { id: 'exp_fp-comm-202611', date: '2026-11-29', category: '外卖平台佣金抽成', name: '11月份 Foodpanda 平台佣金扣款 (1-29日·256单)', amount: 1527.95, payment: '从外卖流水扣除', ref: 'FP-COMM-202611', handled: 'Foodpanda', notes: 'Foodpanda 11月1-29日(27个营业日)佣金结算，11/30待补' },
           { id: 'exp_fp-mktg-202611', date: '2026-11-29', category: '打包与外卖耗材', name: '11月份 Foodpanda 平台曝光营销与8% SST扣款', amount: 1126.64, payment: '从外卖流水扣除', ref: 'FP-MKTG-202611', handled: 'Foodpanda', notes: '营销广告RM929.98 + 8% SST RM196.66' },
           { id: 'exp_fp-disc-202611', date: '2026-11-29', category: '杂项维修与维护', name: '11月份 Foodpanda 商家自付折价券补贴与满减', amount: 1486.64, payment: '从外卖流水扣除', ref: 'FP-DISC-202611', handled: 'Foodpanda', notes: '商家自付折扣RM635.62 + 优惠券RM851.02' },
-          { id: 'exp_grab_comm_202611', date: '2026-11-22', category: '外卖平台佣金抽成', name: '11月份 GrabFood 平台佣金扣款 (1-22日·257单)', amount: 2975.56, payment: '从外卖流水扣除', ref: 'GF-COMM-202611', handled: 'Grab', notes: 'GrabFood 11月1-22日官方周报佣金结算，11/23-30待补' },
-          { id: 'exp_grab_mktg_202611', date: '2026-11-22', category: '杂项维修与维护', name: '11月份 GrabFood 商家自付折扣与营销广告扣款 (1-22日)', amount: 897.43, payment: '从外卖流水扣除', ref: 'GF-MKTG-202611', handled: 'Grab', notes: '商家折扣RM680.40 + 营销成功费RM203.85 + HotDeals广告RM13.18' },
+          { id: 'exp_grab_comm_202611', date: '2026-11-30', category: '外卖平台佣金抽成', name: '11月份 GrabFood 平台佣金扣款 (全月323单)', amount: 3816.38, payment: '从外卖流水扣除', ref: 'GF-COMM-202611', handled: 'Grab', notes: 'GrabFood 11月全月(1-30日)官方周报佣金+SST结算' },
+          { id: 'exp_grab_mktg_202611', date: '2026-11-30', category: '杂项维修与维护', name: '11月份 GrabFood 商家自付折扣与营销广告扣款 (全月)', amount: 1103.70, payment: '从外卖流水扣除', ref: 'GF-MKTG-202611', handled: 'Grab', notes: '商家折扣RM837.40 + 营销成功费RM250.66 + HotDeals广告RM15.64' },
+          { id: 'exp_grab_comm_202612', date: '2026-12-27', category: '外卖平台佣金抽成', name: '12月份 GrabFood 平台佣金扣款 (1-27日·267单)', amount: 3180.63, payment: '从外卖流水扣除', ref: 'GF-COMM-202612', handled: 'Grab', notes: 'GrabFood 12月1-27日官方周报与交易明细佣金+SST结算 (12/28-31月底补齐)' },
+          { id: 'exp_grab_mktg_202612', date: '2026-12-27', category: '杂项维修与维护', name: '12月份 GrabFood 商家自付折扣与营销广告扣款 (1-27日)', amount: 751.24, payment: '从外卖流水扣除', ref: 'GF-MKTG-202612', handled: 'Grab', notes: '商家折扣RM567.00 + 营销成功费RM175.16 + 广告费RM9.08' },
           // -------------------------------------------------------------
           // 拼多多 / 淘宝 / 天猫 店主垫付采购报销流水 (共17笔)
           // -------------------------------------------------------------
@@ -3006,7 +3008,7 @@ function loadDataFromStorage() {
       if (!Array.isArray(batchPaymentsList)) batchPaymentsList = [];
 
       // 5. 外卖平台月结对账单 (支持记录每个月平台总额、抽佣、广告费与净到账)
-      const localDelivery = localStorage.getItem('laiwan_finance_delivery_v29');
+      const localDelivery = localStorage.getItem('laiwan_finance_delivery_v30');
       if (localDelivery) {
         try { deliveryList = JSON.parse(localDelivery); } catch(e) {}
       }
@@ -3465,15 +3467,29 @@ function loadDataFromStorage() {
             id: 'del_grab_202611',
             month: '2026-11',
             platform: 'GrabFood',
-            gross: 10068.95,
-            commission: 2975.56,
-            adsPromo: 897.43,
-            adjustments: 194.47,
-            net: 6390.43,
-            orders: 257,
-            rate: '36.5%',
+            gross: 12632.60,
+            commission: 3816.38,
+            adsPromo: 1103.70,
+            adjustments: 271.36,
+            net: 7983.88,
+            orders: 323,
+            rate: '36.8%',
             ref: 'GF-STMT-202611',
-            notes: 'GrabFood 11月官方周报核销 (1-22日共257单·11/23-30待下期周报 | 账面RM10,068.95 | 抽佣RM2,975.56 | 折扣RM680.40+营销RM203.85+广告RM13.18 | 补偿调整+RM194.47 | 净打款RM6,390.43 | 到手率63.5%)'
+            notes: 'GrabFood 11月全月官方周报核销 (1-30日共323单 | 账面RM12,632.60 | 佣金与SST RM3,816.38 | 折扣与营销广告RM1,103.70 | 补偿调整+RM271.36 | 净打款RM7,983.88 | 到手率63.2%)'
+          },
+          {
+            id: 'del_grab_202612',
+            month: '2026-12',
+            platform: 'GrabFood',
+            gross: 9670.55,
+            commission: 3180.63,
+            adsPromo: 751.24,
+            adjustments: 500.02,
+            net: 6238.70,
+            orders: 267,
+            rate: '35.5%',
+            ref: 'GF-STMT-202612',
+            notes: 'GrabFood 12月1-27日官方周报与交易明细核销 (共267单 | 账面RM9,670.55 | 佣金与SST RM3,180.63 | 折扣RM567.00+营销RM175.16+广告RM9.08 | 补偿调整+RM500.02 | 净打款RM6,238.70 | 到手率64.5%，12/28-31月底补齐)'
           }
         ];
         saveDeliveryToStorage();
@@ -3500,7 +3516,7 @@ function loadDataFromStorage() {
         localStorage.removeItem('laiwan_finance_expenses_v44');
         localStorage.removeItem('laiwan_finance_delivery_v27');
         localStorage.removeItem('laiwan_finance_delivery_v28');
-        localStorage.removeItem('laiwan_finance_delivery_v29');
+        localStorage.removeItem('laiwan_finance_delivery_v30');
         localStorage.removeItem('laiwan_finance_suppliers_v6');
         localStorage.removeItem('laiwan_finance_suppliers_v7');
         localStorage.removeItem('laiwan_finance_suppliers_v8');
@@ -3518,7 +3534,7 @@ function loadDataFromStorage() {
     }
 
 function saveExpensesToStorage() {
-      localStorage.setItem('laiwan_finance_expenses_v47', JSON.stringify(expensesList));
+      localStorage.setItem('laiwan_finance_expenses_v48', JSON.stringify(expensesList));
     }
     function saveDayNotesToStorage() {
       localStorage.setItem('laiwan_finance_day_notes_v2', JSON.stringify(dayNotesMap));
@@ -3549,7 +3565,7 @@ function saveExpensesToStorage() {
       localStorage.setItem('laiwan_finance_custom_rev_v2', JSON.stringify(customRevenueList));
     }
     function saveDeliveryToStorage() {
-      localStorage.setItem('laiwan_finance_delivery_v29', JSON.stringify(deliveryList));
+      localStorage.setItem('laiwan_finance_delivery_v30', JSON.stringify(deliveryList));
     }
 
     // 全局重渲染
