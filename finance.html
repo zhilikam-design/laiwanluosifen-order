@@ -2786,7 +2786,7 @@ function loadDataFromStorage() {
       }
 
       // 1. 杂支
-      const localExp = localStorage.getItem('laiwan_finance_expenses_v50');
+      const localExp = localStorage.getItem('laiwan_finance_expenses_v51');
       if (localExp) {
         try { expensesList = JSON.parse(localExp); } catch(e) {}
       }
@@ -2989,7 +2989,9 @@ function loadDataFromStorage() {
           { id: "exp_gas_09990", date: "2026-09-01", category: "煤气费", name: "【煤气】Solar Gas 14kg × 3桶 (Public Spectrum 合力商行)", amount: 81.00, payment: "门店零用金 Cash", ref: "CS-09990", handled: "门店零用金", notes: "Public Spectrum 合力商行 Cash Sale 14kg×3 @RM27" },
           { id: "exp_gas_42614", date: "2026-09-09", category: "煤气费", name: "【煤气】Solar Gas 14kg × 3桶 (Public Spectrum)", amount: 81.00, payment: "门店零用金 Cash", ref: "CS-42614", handled: "门店零用金", notes: "Public Spectrum Sdn Bhd Cash Sale 14kg×3 @RM27" },
           { id: "exp_gas_21789", date: "2026-09-15", category: "煤气费", name: "【煤气】Solar Gas 14kg × 3桶 (Public Spectrum)", amount: 81.00, payment: "门店零用金 Cash", ref: "CS-21789", handled: "门店零用金", notes: "Public Spectrum Sdn Bhd Cash Sale 14kg×3 @RM27" },
-          { id: "exp_gas_21797", date: "2026-09-24", category: "煤气费", name: "【煤气】Solar Gas 14kg × 3桶 (Public Spectrum)", amount: 81.00, payment: "门店零用金 Cash", ref: "CS-21797", handled: "门店零用金", notes: "Public Spectrum Sdn Bhd Cash Sale 14kg×3 @RM27" }
+          { id: "exp_gas_21797", date: "2026-09-24", category: "煤气费", name: "【煤气】Solar Gas 14kg × 3桶 (Public Spectrum)", amount: 81.00, payment: "门店零用金 Cash", ref: "CS-21797", handled: "门店零用金", notes: "Public Spectrum Sdn Bhd Cash Sale 14kg×3 @RM27" },
+          { id: "exp_mcd_20261127", date: "2026-11-27", category: "员工福利与宿舍", name: "【员工餐】McDonald's Mount Austin 员工晚餐 (Mobile Order)", amount: 54.85, payment: "Mobile Order (店主垫付待报销)", ref: "1027119000085675", handled: "店主垫付", notes: "McDonald's Mount Austin DT (#271) Nasi Lemak+2AGSpicy + 2×M Spicy Deluxe Burger Sets (含6% Service Tax RM3.10，实付RM54.85)" },
+          { id: "exp_mcd_20261227", date: "2026-12-27", category: "员工福利与宿舍", name: "【员工餐】McDonald's Mount Austin 员工晚餐 (Mobile Order)", amount: 62.05, payment: "Mobile Order (店主垫付待报销)", ref: "1027119000097362", handled: "店主垫付", notes: "McDonald's Mount Austin DT (#271) PB Chicken + 5pcs Ayam Goreng Mixed + 3 Apple Pie (含6% Service Tax RM3.51，实付RM62.05)" }
         ];
         
         ensureFixedMonthlyOpex('2026-11');
@@ -3559,7 +3561,7 @@ function loadDataFromStorage() {
     }
 
 function saveExpensesToStorage() {
-      localStorage.setItem('laiwan_finance_expenses_v50', JSON.stringify(expensesList));
+      localStorage.setItem('laiwan_finance_expenses_v51', JSON.stringify(expensesList));
     }
     function saveDayNotesToStorage() {
       localStorage.setItem('laiwan_finance_day_notes_v2', JSON.stringify(dayNotesMap));
