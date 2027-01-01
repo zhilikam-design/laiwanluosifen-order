@@ -161,7 +161,7 @@
   {
     "id": "S16",
     "cat": "汤面系列",
-    "name": "S16 卤牛肉粒米线 Braised Diced Beef Mee Sua",
+    "name": "S16 卤牛肉粒面线 Braised Diced Beef Mee Sua",
     "price": 16.8,
     "mods": [
       "noodle_type",
@@ -505,6 +505,20 @@
     "badge": ""
   },
   {
+    "id": "B4",
+    "cat": "爆炒系列",
+    "name": "B4 腊肠炒饭 Chinese Sausage Fried Rice",
+    "price": 13.9,
+    "mods": [
+      "spicy",
+      "scallion",
+      "addons"
+    ],
+    "desc": "特制广式腊肠切粒，搭配新鲜鸡蛋、青葱大火猛火快炒。米粒金黄干爽、粒粒分明裹满蛋香，腊肠咸甜适口、焦香多汁，镬气十足经典必尝！",
+    "img": "images/B4.jpeg",
+    "badge": "✨ 新品推荐"
+  },
+  {
     "id": "C18",
     "cat": "特色小吃",
     "name": "C18 香煎厚切午餐肉 (4片) Crispy Fried Luncheon Meat (4 pcs)",
@@ -563,6 +577,26 @@
     "desc": "金黄香脆海鲜风味豆腐，鲜香软嫩 (5块)",
     "img": "images/C23.jpeg",
     "badge": ""
+  },
+  {
+    "id": "C24",
+    "cat": "特色小吃",
+    "name": "C24 招牌传统五香 (1条) Deep-Fried Five-Spice Roll",
+    "price": 3.5,
+    "mods": [],
+    "desc": "【现点现炸 · 金黄酥香】经典传统手作大条五香（炸酥香），精选优质肉馅与特调五香料，外皮炸至金黄薄脆，内馅扎实饱满多汁。",
+    "img": "images/C24.jpeg",
+    "badge": "✨ 新品小吃"
+  },
+  {
+    "id": "C25",
+    "cat": "特色小吃",
+    "name": "C25 黄金炸馒头 (5粒) Crispy Golden Mantou (5pcs)",
+    "price": 5.9,
+    "mods": [],
+    "desc": "外皮金黄酥脆，内里松软香甜，现点现炸热腾腾（5粒）",
+    "img": "images/C25.jpeg",
+    "badge": "✨ 新品小吃"
   },
   {
     "id": "C1",
@@ -643,7 +677,7 @@
   {
     "id": "C8",
     "cat": "特色小吃",
-    "name": "C8 炸饺 (4个) Deep fried Homemade Dumplings",
+    "name": "C8 炸手工水饺 Fried Homemade Dumplings",
     "price": 6.8,
     "mods": [],
     "desc": "手工包制鲜肉饺子炸至金黄薄脆，附沾酱 (4个)",
@@ -669,6 +703,16 @@
     "desc": "传统潮汕风味五香虾枣，油炸香脆鲜美多汁",
     "img": "images/C10.jpeg",
     "badge": ""
+  },
+  {
+    "id": "C11",
+    "cat": "特色小吃",
+    "name": "C11 柳州脆皮招牌锅烧肉 Crispy Pork Belly (GuoShao)",
+    "price": 9,
+    "mods": [],
+    "desc": "外酥内嫩传统脆皮五花锅烧",
+    "img": "images/C11.jpeg",
+    "badge": "🔥 经典锅烧"
   },
   {
     "id": "F01",
